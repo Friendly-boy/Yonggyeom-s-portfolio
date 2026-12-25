@@ -7,7 +7,7 @@
       name="description"
       content="프로그래밍을 배우고 프로젝트를 만드는 김용겸의 포트폴리오입니다."
     />
-    <meta name="theme-color" content="#090a0d" />
+    <meta name="theme-color" content="#f6f7f9" />
     <title>김용겸 | 포트폴리오</title>
 
     <style>
@@ -443,6 +443,237 @@
         margin: 0;
       }
 
+      :root {
+        color-scheme: light;
+        --background: #f6f7f9;
+        --surface: #ffffff;
+        --surface-soft: #eef2f7;
+        --text: #172033;
+        --muted: #647084;
+        --white: #2457d6;
+        --line: #e1e6ee;
+        --content-width: 1080px;
+      }
+
+      body {
+        color: var(--text);
+        background:
+          radial-gradient(ellipse at 50% -20%, #e8efff 0, transparent 44%),
+          var(--background);
+        font-family: Inter, "Noto Sans KR", Arial, sans-serif;
+        line-height: 1.75;
+      }
+
+      a:focus-visible {
+        outline-color: #2457d6;
+      }
+
+      .site-header {
+        border-bottom-color: rgba(225, 230, 238, 0.8);
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(16px);
+      }
+
+      .logo {
+        color: #172033;
+        letter-spacing: 0.1em;
+      }
+
+      .menu a {
+        border-radius: 999px;
+      }
+
+      .menu a:hover {
+        color: #2457d6;
+        background: #edf2ff;
+      }
+
+      .hero {
+        padding: 112px 0 100px;
+        border-bottom-color: var(--line);
+        background: linear-gradient(135deg, #fff 10%, #f0f4ff 100%);
+      }
+
+      .hero::after {
+        top: 44px;
+        width: 320px;
+        height: 320px;
+        border-color: rgba(36, 87, 214, 0.12);
+      }
+
+      .eyebrow {
+        border-color: #dce5fb;
+        color: #36548f;
+        background: #f5f8ff;
+        font-weight: 600;
+      }
+
+      .status-dot {
+        background: #21a67a;
+        animation: none;
+      }
+
+      .hero h1 span,
+      .section-title span {
+        color: #2457d6;
+      }
+
+      .hero-description {
+        color: #5d687b;
+        line-height: 1.85;
+      }
+
+      .button {
+        min-height: 48px;
+        padding-inline: 20px;
+        border-color: #d6dce6;
+        border-radius: 9px;
+      }
+
+      .button:hover {
+        border-color: #2457d6;
+      }
+
+      .button-primary {
+        border-color: #2457d6;
+        color: #fff;
+        background: #2457d6;
+        box-shadow: 0 5px 14px rgba(36, 87, 214, 0.18);
+      }
+
+      .button-primary:hover {
+        background: #1948bd;
+      }
+
+      .button-secondary {
+        color: #26334a;
+        background: #fff;
+      }
+
+      .profile-card {
+        border-color: #e4e9f1;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 20px 60px rgba(32, 50, 87, 0.1);
+        animation: none;
+      }
+
+      .profile-mark {
+        border: 0;
+        border-radius: 22px;
+        color: #fff;
+        background: linear-gradient(145deg, #3974f6, #2349b5);
+        box-shadow: 0 10px 24px rgba(36, 87, 214, 0.24);
+      }
+
+      .profile-card p {
+        color: var(--muted);
+      }
+
+      .section {
+        padding: 88px 0;
+      }
+
+      .section-alt {
+        border-color: #e7ebf2;
+        background: #f0f3f8;
+      }
+
+      .section-kicker {
+        color: #5271b5;
+        letter-spacing: 0.16em;
+      }
+
+      .section-copy {
+        color: #5d687b;
+      }
+
+      .skill-item {
+        padding: 8px 15px;
+        border-color: #dce3ee;
+        border-radius: 999px;
+        color: #35445f;
+        background: #fff;
+        animation: none;
+      }
+
+      .project-grid .content-card {
+        grid-column: 1 / -1;
+        min-height: 190px;
+      }
+
+      .content-card {
+        border-color: #e1e6ee;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(26, 42, 70, 0.045);
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .content-card::before {
+        display: none;
+        animation: none;
+      }
+
+      .content-card:hover {
+        transform: translateY(-4px);
+        border-color: #bdccef;
+        background: #fff;
+        box-shadow: 0 16px 36px rgba(26, 42, 70, 0.1);
+      }
+
+      .award-card {
+        border-color: #e7d29b;
+        background: linear-gradient(145deg, #fffdf7, #fff 76%);
+      }
+
+      .award-card:hover {
+        border-color: #d3ad50;
+        background: linear-gradient(145deg, #fff9e8, #fff 76%);
+      }
+
+      .award-card .project-tag {
+        border-color: #ead9a9;
+        color: #7a5b12;
+        background: #fff8e4;
+      }
+
+      .award-card h3 {
+        color: #725310;
+      }
+
+      .project-tag {
+        border-color: #dce5fb;
+        color: #36548f;
+        background: #f5f8ff;
+        font-weight: 600;
+      }
+
+      .content-card p {
+        color: #647084;
+      }
+
+      .contact-card {
+        border-color: #e1e6ee;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(26, 42, 70, 0.045);
+      }
+
+      .contact-card a {
+        color: #2457d6;
+        text-decoration-color: #a9bce8;
+      }
+
+      .site-footer {
+        border-top: 0;
+        color: #d8deea;
+        background: #172033;
+      }
+
       @keyframes card-sheen {
         0%,
         15% {
@@ -507,11 +738,11 @@
         }
 
         .hero {
-          padding: 64px 0 56px;
+          padding: 72px 0 64px;
         }
 
         .hero::after {
-          top: 35px;
+          top: 24px;
           right: -120px;
           width: 190px;
           height: 190px;
@@ -531,7 +762,7 @@
         }
 
         .section {
-          padding: 56px 0;
+          padding: 64px 0;
         }
 
         .project-grid,

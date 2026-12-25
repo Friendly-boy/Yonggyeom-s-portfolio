@@ -5,22 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="프로그래밍을 배우고 프로젝트를 만드는 김용겸의 포트폴리오입니다."
+      content="김용겸의 개발 포트폴리오. AI와 소프트웨어로 아이디어를 만듭니다."
     />
-    <meta name="theme-color" content="#090d14" />
-    <title>김용겸 | 포트폴리오</title>
-
+    <meta name="theme-color" content="#101619" />
+    <title>김용겸 | Developer Portfolio</title>
     <style>
       :root {
         color-scheme: dark;
-        --background: #090a0d;
-        --surface: #111318;
-        --surface-soft: #15171c;
-        --text: #f3f4f6;
-        --muted: #a4a8b0;
-        --white: #ffffff;
-        --line: #303238;
-        --content-width: 1040px;
+        --background: #101619;
+        --surface: #1b2229;
+        --surface-raised: #202830;
+        --text: #f1f4f4;
+        --muted: #aab4b7;
+        --accent: #65c9c2;
+        --line: #303a3e;
+        --content-width: 1120px;
       }
 
       *,
@@ -31,17 +30,16 @@
 
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 76px;
+        scroll-padding-top: 88px;
       }
 
       body {
         min-width: 320px;
         min-height: 100vh;
         margin: 0;
-        overflow-x: hidden;
         color: var(--text);
         background: var(--background);
-        font-family: Arial, "Noto Sans KR", sans-serif;
+        font-family: Inter, "Noto Sans KR", Arial, sans-serif;
         line-height: 1.7;
       }
 
@@ -50,14 +48,15 @@
         text-decoration: none;
       }
 
-      a:focus-visible {
-        outline: 2px solid var(--white);
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
         outline-offset: 4px;
       }
 
       .container {
-        width: min(var(--content-width), calc(100% - 40px));
-        margin: 0 auto;
+        width: min(var(--content-width), calc(100% - 48px));
+        margin-inline: auto;
       }
 
       .site-header {
@@ -65,509 +64,218 @@
         z-index: 10;
         top: 0;
         border-bottom: 1px solid var(--line);
-        background: rgba(9, 10, 13, 0.96);
+        background: rgba(16, 22, 25, 0.96);
       }
 
       .nav {
         display: flex;
-        min-height: 68px;
+        min-height: 76px;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
       }
 
       .logo {
-        color: var(--white);
-        font-size: 1rem;
+        color: var(--accent);
+        font-size: 1.4rem;
         font-weight: 800;
-        letter-spacing: 0.12em;
+        letter-spacing: -0.06em;
       }
 
       .menu {
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        align-items: center;
+        gap: 30px;
       }
 
       .menu a {
-        padding: 8px 11px;
-        border-radius: 7px;
         color: var(--muted);
-        font-size: 0.9rem;
-        transition: color 0.18s ease, background 0.18s ease;
+        font-size: 0.88rem;
+        transition: color 0.18s ease;
       }
 
       .menu a:hover {
-        color: var(--white);
-        background: #1b1d22;
+        color: var(--accent);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--text);
+        background: var(--surface);
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        display: block;
+        height: 2px;
+        margin: 4px 0;
+        background: currentColor;
+        transition: transform 0.18s ease;
       }
 
       .hero {
-        position: relative;
-        overflow: hidden;
-        padding: 100px 0 86px;
+        display: flex;
+        min-height: min(720px, calc(100svh - 76px));
+        align-items: center;
+        padding: 88px 0;
         border-bottom: 1px solid var(--line);
-        background: #0c0d10;
-      }
-
-      .hero::after {
-        position: absolute;
-        top: 50px;
-        right: max(5%, calc((100% - var(--content-width)) / 2));
-        width: 250px;
-        height: 250px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 50%;
-        content: "";
-        pointer-events: none;
       }
 
       .hero-inner {
-        position: relative;
-        z-index: 1;
         display: grid;
-        grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.7fr);
+        grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
         align-items: center;
-        gap: 48px;
+        gap: clamp(48px, 8vw, 108px);
       }
 
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin: 0 0 18px;
-        padding: 5px 11px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        color: #e4e6e9;
-        background: #15171b;
-        font-size: 0.84rem;
-      }
-
-      .status-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #d7d9dc;
-        animation: status-pulse 2s ease-in-out infinite;
+      .hero-label {
+        margin: 0 0 23px;
+        color: var(--accent);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
       }
 
       .hero h1 {
         margin: 0;
-        font-size: clamp(2.5rem, 6vw, 4.5rem);
-        letter-spacing: -0.045em;
-        line-height: 1.12;
+        font-size: clamp(3.1rem, 6.5vw, 5.7rem);
+        font-weight: 750;
+        letter-spacing: -0.065em;
+        line-height: 0.99;
       }
 
-      .hero h1 span,
-      .section-title span {
-        color: var(--white);
+      .hero h1 span {
+        color: var(--accent);
       }
 
       .hero-description {
-        max-width: 620px;
-        margin: 20px 0 0;
+        max-width: 510px;
+        margin: 25px 0 0;
         color: var(--muted);
-        font-size: 1.05rem;
+        font-size: 1rem;
+        line-height: 1.85;
       }
 
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 11px;
-        margin-top: 27px;
+        gap: 12px;
+        margin-top: 30px;
       }
 
       .button {
         display: inline-flex;
-        min-height: 43px;
+        min-height: 46px;
         align-items: center;
         justify-content: center;
-        padding: 9px 16px;
-        border: 1px solid #555960;
-        border-radius: 8px;
-        font-size: 0.92rem;
-        font-weight: 700;
+        padding: 10px 18px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        font-size: 0.88rem;
+        font-weight: 650;
         transition:
           background 0.18s ease,
           border-color 0.18s ease,
+          color 0.18s ease,
           transform 0.18s ease;
       }
 
       .button:hover {
         transform: translateY(-2px);
-        border-color: #c5c8cd;
       }
 
       .button-primary {
-        border-color: var(--white);
-        color: #111318;
-        background: var(--white);
+        border-color: var(--accent);
+        color: #10201f;
+        background: var(--accent);
       }
 
       .button-primary:hover {
-        background: #dedfe2;
+        border-color: #85d8d1;
+        background: #85d8d1;
       }
 
       .button-secondary {
         color: var(--text);
-        background: #15171c;
+        background: transparent;
       }
 
-      .profile-card {
-        padding: 26px;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--surface);
-        text-align: center;
-        animation: card-float 5s ease-in-out infinite;
+      .button-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
       }
 
-      .profile-mark {
-        display: grid;
-        width: 70px;
-        height: 70px;
-        margin: 0 auto 15px;
-        place-items: center;
-        border: 1px solid #52555c;
-        border-radius: 20px;
-        color: var(--white);
-        background: #1b1d22;
-        font-size: 1.4rem;
-        font-weight: 800;
-      }
-
-      .profile-card h2 {
-        margin: 0 0 4px;
-        font-size: 1.3rem;
-      }
-
-      .profile-card p {
-        margin: 4px 0;
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      .section {
-        padding: 76px 0;
-      }
-
-      .section-alt {
-        border-block: 1px solid var(--line);
-        background: #0e1014;
-      }
-
-      .section-heading {
-        margin-bottom: 28px;
-        text-align: center;
-      }
-
-      .section-kicker {
-        margin: 0 0 5px;
-        color: #b7bbc2;
-        font-size: 0.76rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .section-title {
-        margin: 0;
-        font-size: clamp(1.8rem, 4vw, 2.45rem);
-        letter-spacing: -0.03em;
-      }
-
-      .section-copy {
-        max-width: 740px;
-        margin: 0 auto;
-        color: var(--muted);
-        text-align: center;
-      }
-
-      .skill-list {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 22px;
-      }
-
-      .skill-item {
-        padding: 7px 13px;
-        border: 1px solid var(--line);
-        border-radius: 7px;
-        color: #e5e7eb;
-        background: var(--surface);
-        font-size: 0.9rem;
-        animation: skill-lift 3.5s ease-in-out infinite;
-      }
-
-      .skill-item:nth-child(2) {
-        animation-delay: 0.45s;
-      }
-
-      .project-grid,
-      .activity-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .content-card {
-        position: relative;
-        display: flex;
-        min-height: 220px;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 24px;
+      .editor {
         overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 12px;
+        border: 1px solid #354047;
+        border-radius: 10px;
         background: var(--surface);
-        isolation: isolate;
-        transition:
-          border-color 0.18s ease,
-          transform 0.18s ease,
-          background 0.18s ease;
       }
 
-      .content-card::before {
-        position: absolute;
-        z-index: 0;
-        top: -50%;
-        bottom: -50%;
-        left: 0;
-        width: 38%;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.1),
-          transparent
-        );
-        content: "";
-        pointer-events: none;
-        transform: translate3d(-180%, 0, 0) skewX(-24deg);
-        animation: card-sheen 4s ease-in-out infinite;
+      .editor-bar {
+        display: flex;
+        min-height: 46px;
+        align-items: center;
+        gap: 7px;
+        padding: 0 16px;
+        border-bottom: 1px solid #303a40;
+        background: #20272e;
       }
 
-      .content-card > * {
-        position: relative;
-        z-index: 1;
+      .editor-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
       }
 
-      .content-card:hover {
-        transform: translateY(-3px);
-        border-color: #656970;
-        background: #15171c;
+      .editor-dot-red {
+        background: #e47772;
       }
 
-      .award-card {
-        border-color: #8a6a24;
-        background: linear-gradient(145deg, #211b0e, var(--surface) 72%);
+      .editor-dot-yellow {
+        background: #d8b66a;
       }
 
-      .award-card:hover {
-        border-color: #e2b94f;
-        background: linear-gradient(145deg, #30240d, #15171c 72%);
+      .editor-dot-green {
+        background: #75b987;
       }
 
-      .award-card .project-tag {
-        border-color: #9a772d;
-        color: #ffdf83;
-        background: #33270e;
+      .editor-filename {
+        margin-left: auto;
+        color: #889497;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.73rem;
       }
 
-      .award-card h3 {
-        color: #ffdf83;
-      }
-
-      .project-tag {
-        display: inline-block;
-        margin-bottom: 13px;
-        padding: 4px 9px;
-        border: 1px solid #45484f;
-        border-radius: 999px;
-        color: #e4e6e9;
-        background: #191b20;
-        font-size: 0.78rem;
-      }
-
-      .content-card h3 {
-        margin: 0 0 8px;
-        font-size: 1.2rem;
-        line-height: 1.4;
-      }
-
-      .content-card p {
-        margin: 0 0 19px;
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      .content-card .button {
-        margin-top: auto;
-      }
-
-      .contact-card {
-        max-width: 700px;
-        margin: 0 auto;
-        padding: 22px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--surface);
-        text-align: center;
-      }
-
-      .contact-card p {
-        margin: 7px 0;
-        color: var(--muted);
-        overflow-wrap: anywhere;
-      }
-
-      .contact-card a {
-        color: var(--white);
-        text-decoration: underline;
-        text-decoration-color: #777b83;
-        text-underline-offset: 4px;
-      }
-
-      .site-footer {
-        padding: 22px 0;
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        text-align: center;
-        font-size: 0.88rem;
-      }
-
-      .site-footer p {
+      .code {
+        overflow-x: auto;
         margin: 0;
+        padding: 27px 25px 30px;
+        color: #dbe2e1;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: clamp(0.76rem, 1.2vw, 0.88rem);
+        line-height: 2;
+        white-space: pre;
       }
 
-      :root {
-        color-scheme: dark;
-        --background: #090d14;
-        --surface: #111827;
-        --surface-soft: #171f2d;
-        --text: #edf1f8;
-        --muted: #a0abc0;
-        --white: #ffffff;
-        --line: #283244;
-        --content-width: 1080px;
+      .code-keyword {
+        color: #c792ea;
       }
 
-      body {
-        color: var(--text);
-        background:
-          radial-gradient(ellipse at 50% -20%, #1b1d23 0, transparent 44%),
-          var(--background);
-        font-family: Inter, "Noto Sans KR", Arial, sans-serif;
-        line-height: 1.75;
+      .code-variable {
+        color: #82d4cc;
       }
 
-      a:focus-visible {
-        outline-color: #ffffff;
+      .code-string {
+        color: #d8bd83;
       }
 
-      .site-header {
-        border-bottom-color: rgba(63, 76, 98, 0.65);
-        background: rgba(9, 13, 20, 0.88);
-        backdrop-filter: blur(16px);
-      }
-
-      .logo {
-        color: #f3f6fb;
-        letter-spacing: 0.1em;
-      }
-
-      .menu a {
-        border-radius: 999px;
-      }
-
-      .menu a:hover {
-        color: #ffffff;
-        background: #1b1d23;
-      }
-
-      .hero {
-        padding: 112px 0 100px;
-        border-bottom-color: var(--line);
-        background: linear-gradient(135deg, #0e1014 10%, #171a20 100%);
-      }
-
-      .hero::after {
-        top: 44px;
-        width: 320px;
-        height: 320px;
-        border-color: rgba(255, 255, 255, 0.12);
-      }
-
-      .eyebrow {
-        border-color: #3a3d44;
-        color: #e8e9ec;
-        background: #191b20;
-        font-weight: 600;
-      }
-
-      .status-dot {
-        background: #21a67a;
-        animation: none;
-      }
-
-      .hero h1 span,
-      .section-title span {
-        color: #ffffff;
-      }
-
-      .hero-description {
-        color: #a0abc0;
-        line-height: 1.85;
-      }
-
-      .button {
-        min-height: 48px;
-        padding-inline: 20px;
-        border-color: #444851;
-        border-radius: 9px;
-      }
-
-      .button:hover {
-        border-color: #ffffff;
-      }
-
-      .button-primary {
-        border-color: #ffffff;
-        color: #15171c;
-        background: #ffffff;
-        box-shadow: 0 5px 18px rgba(255, 255, 255, 0.12);
-      }
-
-      .button-primary:hover {
-        background: #e1e3e7;
-      }
-
-      .button-secondary {
-        color: #e5e7eb;
-        background: #171a20;
-      }
-
-      .profile-card {
-        border-color: #2d384b;
-        border-radius: 18px;
-        background: rgba(17, 24, 39, 0.9);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
-        animation: none;
-      }
-
-      .profile-mark {
-        border: 0;
-        border-radius: 22px;
-        color: #fff;
-        background: linear-gradient(145deg, #626873, #363a42);
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-      }
-
-      .profile-card p {
-        color: var(--muted);
+      .code-property {
+        color: #e2e8e6;
       }
 
       .section {
@@ -575,209 +283,275 @@
       }
 
       .section-alt {
-        border-color: #202a39;
-        background: #0d121b;
+        border-block: 1px solid var(--line);
+        background: #141b1f;
+      }
+
+      .section-heading {
+        margin-bottom: 32px;
       }
 
       .section-kicker {
-        color: #bfc3ca;
-        letter-spacing: 0.16em;
+        margin: 0 0 7px;
+        color: var(--accent);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.76rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        letter-spacing: -0.045em;
+        line-height: 1.2;
+      }
+
+      .section-title span {
+        color: var(--accent);
       }
 
       .section-copy {
-        color: #a0abc0;
+        max-width: 690px;
+        margin: -12px 0 30px;
+        color: var(--muted);
       }
 
-      .skill-item {
-        padding: 8px 15px;
-        border-color: #363a42;
-        border-radius: 999px;
-        color: #d1daea;
-        background: #141b27;
-        animation: none;
+      .project-grid,
+      .award-grid,
+      .activity-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
       }
 
-      .project-grid .content-card {
-        grid-column: 1 / -1;
-        min-height: 190px;
+      .card {
+        display: flex;
+        min-height: 230px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--surface);
+        transition: border-color 0.18s ease, transform 0.18s ease;
       }
 
-      .content-card {
-        border-color: #2b3547;
-        border-radius: 16px;
-        background: #111827;
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
-        transition:
-          border-color 0.2s ease,
-          box-shadow 0.2s ease,
-          transform 0.2s ease;
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: #53615f;
       }
 
-      .content-card::before {
-        display: none;
-        animation: none;
+      .card-featured {
+        border-color: #466d69;
       }
 
-      .content-card:hover {
-        transform: translateY(-4px);
-        border-color: #545861;
-        background: #141d2b;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+      .card-tag {
+        display: inline-flex;
+        margin-bottom: 15px;
+        padding: 4px 9px;
+        border: 1px solid #354b49;
+        border-radius: 4px;
+        color: var(--accent);
+        background: #182522;
+        font-size: 0.75rem;
+        font-weight: 650;
+      }
+
+      .card h3 {
+        margin: 0 0 9px;
+        font-size: 1.24rem;
+        letter-spacing: -0.02em;
+      }
+
+      .card p {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .card .button {
+        margin-top: auto;
       }
 
       .award-card {
-        border-color: #806729;
-        background: linear-gradient(145deg, #211b0e, #111827 76%);
+        border-color: #665a38;
+        background: #201f1a;
       }
 
-      .award-card:hover {
-        border-color: #c7a342;
-        background: linear-gradient(145deg, #2a220f, #141d2b 76%);
-      }
-
-      .award-card .project-tag {
-        border-color: #846c32;
-        color: #ffdf83;
-        background: #33270e;
+      .award-card .card-tag {
+        border-color: #75623a;
+        color: #e1c77d;
+        background: #29251b;
       }
 
       .award-card h3 {
-        color: #ffdf83;
+        color: #ead99f;
       }
 
-      .project-tag {
-        border-color: #3b3f47;
-        color: #e2e4e8;
-        background: #1a1c22;
-        font-weight: 600;
+      .team-list {
+        margin-top: auto !important;
+        font-size: 0.84rem !important;
       }
 
-      .content-card p {
-        color: #a0abc0;
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .skill {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .skill h3 {
+        margin: 0 0 5px;
+        color: var(--accent);
+        font-size: 1rem;
+      }
+
+      .skill p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.85rem;
       }
 
       .contact-card {
-        border-color: #2b3547;
-        border-radius: 16px;
-        background: #111827;
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px 28px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--surface);
       }
 
-      .contact-card a {
-        color: #ffffff;
-        text-decoration-color: #858a94;
+      .contact-item {
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+
+      .contact-item a {
+        color: var(--text);
+        text-decoration: underline;
+        text-decoration-color: #667275;
+        text-underline-offset: 4px;
+      }
+
+      .contact-item a:hover {
+        color: var(--accent);
       }
 
       .site-footer {
-        border-top: 0;
-        color: #d8deea;
-        background: #070a10;
+        padding: 23px 0;
+        border-top: 1px solid var(--line);
+        color: #829092;
+        font-size: 0.83rem;
       }
 
-      @keyframes card-sheen {
-        0%,
-        15% {
-          transform: translate3d(-180%, 0, 0) skewX(-24deg);
-        }
-
-        65%,
-        100% {
-          transform: translate3d(420%, 0, 0) skewX(-24deg);
-        }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
       }
 
-      @keyframes status-pulse {
-        50% {
-          opacity: 0.4;
-          transform: scale(0.8);
-        }
-      }
-
-      @keyframes card-float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-
-        50% {
-          transform: translateY(-4px);
-        }
-      }
-
-      @keyframes skill-lift {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-
-        50% {
-          transform: translateY(-3px);
-        }
+      .site-footer p {
+        margin: 0;
       }
 
       @media (max-width: 760px) {
+        html {
+          scroll-padding-top: 72px;
+        }
+
         .container {
-          width: min(100% - 32px, var(--content-width));
+          width: min(var(--content-width), calc(100% - 36px));
         }
 
         .nav {
-          min-height: auto;
-          flex-direction: column;
-          gap: 6px;
-          padding: 10px 0;
+          min-height: 68px;
+        }
+
+        .menu-toggle {
+          display: block;
         }
 
         .menu {
-          justify-content: center;
-          gap: 2px;
+          position: absolute;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          gap: 0;
+          padding: 8px 18px 16px;
+          border-bottom: 1px solid var(--line);
+          background: var(--background);
+        }
+
+        .menu.is-open {
+          display: flex;
+          flex-direction: column;
         }
 
         .menu a {
-          padding: 6px 8px;
-          font-size: 0.84rem;
+          padding: 12px 0;
+          border-bottom: 1px solid #252e32;
+        }
+
+        .menu a:last-child {
+          border-bottom: 0;
         }
 
         .hero {
-          padding: 72px 0 64px;
-        }
-
-        .hero::after {
-          top: 24px;
-          right: -120px;
-          width: 190px;
-          height: 190px;
+          min-height: auto;
+          padding: 76px 0 68px;
         }
 
         .hero-inner {
-          grid-template-columns: 1fr;
-          gap: 28px;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 42px;
         }
 
         .hero h1 {
-          font-size: clamp(2.35rem, 11vw, 3.5rem);
+          font-size: clamp(3rem, 12vw, 4.6rem);
         }
 
-        .profile-card {
-          max-width: 420px;
+        .hero-description {
+          font-size: 0.94rem;
+        }
+
+        .code {
+          padding: 22px 18px 25px;
+          font-size: clamp(0.7rem, 3vw, 0.84rem);
         }
 
         .section {
-          padding: 64px 0;
+          padding: 68px 0;
         }
 
         .project-grid,
+        .award-grid,
         .activity-grid {
           grid-template-columns: 1fr;
-          gap: 14px;
         }
 
-        .content-card {
+        .skills {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
           min-height: 0;
           padding: 21px;
         }
 
-        .content-card::before {
-          animation-duration: 4s;
+        .footer-inner {
+          flex-direction: column;
+          gap: 4px;
         }
       }
 
@@ -789,8 +563,6 @@
         *,
         *::before,
         *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
           transition-duration: 0.01ms !important;
         }
       }
@@ -800,160 +572,187 @@
   <body>
     <header class="site-header">
       <div class="container nav">
-        <a class="logo" href="#" aria-label="김용겸 포트폴리오 홈">
-          YONGGYEOM
-        </a>
-
-        <nav class="menu" aria-label="주요 메뉴">
-          <a href="#about">소개</a>
-          <a href="#skills">기술</a>
-          <a href="#projects">프로젝트</a>
-          <a href="#activities">활동</a>
-          <a href="#contact">연락처</a>
+        <a class="logo" href="#home" aria-label="YK 홈">YK.</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="menu" id="primary-menu" aria-label="Primary navigation">
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section class="hero">
+      <section class="hero" id="home">
         <div class="container hero-inner">
-          <div>
-            <p class="eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
-              프로그래밍을 배우며 성장 중
-            </p>
-
-            <h1>안녕하세요,<br /><span>김용겸</span>입니다.</h1>
-
+          <div class="hero-copy">
+            <p class="hero-label">// DEVELOPER PORTFOLIO</p>
+            <h1>
+              Building<br />
+              Digital<br />
+              <span>Experiences</span><br />
+              That Matter
+            </h1>
             <p class="hero-description">
-              송내고등학교에 다니며 프로그래밍을 배우고 있어요.
-              새로운 아이디어를 프로젝트로 만들며 경험을 쌓고 있습니다.
+              안녕하세요, 김용겸입니다. AI와 소프트웨어에 관심을 두고,
+              떠오른 아이디어를 직접 만들며 배우고 있습니다.
             </p>
-
             <div class="hero-actions">
               <a class="button button-primary" href="#projects">
-                프로젝트 보기
+                View Projects →
               </a>
               <a class="button button-secondary" href="#contact">
-                연락처 보기
+                Get in Touch
               </a>
             </div>
           </div>
 
-          <aside class="profile-card" aria-label="프로필">
-            <div class="profile-mark" aria-hidden="true">YK</div>
-            <h2>김용겸</h2>
-            <p>송내고등학교 학생</p>
-            <p>AI 도구를 활용해 프로젝트를 만들고 있습니다.</p>
+          <aside class="editor" aria-label="개발자 정보 코드">
+            <div class="editor-bar" aria-hidden="true">
+              <span class="editor-dot editor-dot-red"></span>
+              <span class="editor-dot editor-dot-yellow"></span>
+              <span class="editor-dot editor-dot-green"></span>
+              <span class="editor-filename">developer.js</span>
+            </div>
+            <pre class="code"><code><span class="code-keyword">const</span> <span class="code-variable">developer</span> = {
+  <span class="code-property">name</span>: <span class="code-string">"김용겸"</span>,
+  <span class="code-property">interests</span>: [<span class="code-string">"AI"</span>, <span class="code-string">"Game Development"</span>],
+  <span class="code-property">project</span>: <span class="code-string">"Planet X"</span>
+};</code></pre>
           </aside>
         </div>
       </section>
 
-      <section id="about" class="section">
+      <section class="section" id="projects">
         <div class="container">
           <div class="section-heading">
-            <p class="section-kicker">About me</p>
-            <h2 class="section-title">저를 <span>소개합니다</span></h2>
+            <p class="section-kicker">Selected work</p>
+            <h2 class="section-title">Featured <span>Projects</span></h2>
           </div>
-          <p class="section-copy">
-            관심 있는 기술을 배우고 직접 만들어 보면서 경험을 쌓고 있습니다.
-            AI 도구도 활용해 아이디어를 구체화하고 프로젝트를 발전시키고 있어요.
-          </p>
-        </div>
-      </section>
-
-      <section id="skills" class="section section-alt">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker">Learning</p>
-            <h2 class="section-title"><span>기술</span> 스택</h2>
-          </div>
-          <p class="section-copy">
-            현재 C언어와 Python을 병행하며 배우고 있습니다. 배운 내용을
-            연습하고 작은 프로젝트에 적용하며 프로그래밍 기초를 쌓아가고 있어요.
-          </p>
-          <div class="skill-list" aria-label="배우고 있는 기술">
-            <span class="skill-item">C 언어 · 학습 중</span>
-            <span class="skill-item">Python · 학습 중</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker">Projects</p>
-            <h2 class="section-title">만든 <span>프로젝트</span></h2>
-          </div>
-
           <div class="project-grid">
-            <article class="content-card">
-              <span class="project-tag">공포 게임</span>
+            <article class="card card-featured">
+              <span class="card-tag">AI · Game Development</span>
+              <h3>Planet X</h3>
+              <p>
+                AI와 게임 개발에 대한 관심을 담아 소개하는 프로젝트입니다.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-tag">Web Horror Game</span>
               <h3>Last Patrol</h3>
               <p>
-                송내고등학교 AI 활용 웹 프로그래밍 개발자 프로그램에서
-                AI와 함께 만든 첫 게임입니다.
+                송내고등학교 AI 활용 웹 프로그래밍 개발자 프로그램에서 AI와
+                함께 만든 첫 게임입니다.
               </p>
               <a
-                class="button button-primary"
+                class="button button-secondary"
                 href="https://mywave-space.web.app/last-patrol-v112-beta"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                게임 플레이하기
+                게임 플레이하기 ↗
               </a>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="activities" class="section section-alt">
+      <section class="section section-alt" id="awards">
         <div class="container">
           <div class="section-heading">
-            <p class="section-kicker">Activities</p>
-            <h2 class="section-title">활동 및 <span>계획</span></h2>
+            <p class="section-kicker">Recognition</p>
+            <h2 class="section-title">Awards &amp; <span>Achievements</span></h2>
           </div>
-
-          <div class="activity-grid">
-            <article class="content-card award-card">
-              <span class="project-tag">고등부 1위 · 2026-11-14~15</span>
+          <div class="award-grid">
+            <article class="card award-card">
+              <span class="card-tag">고등부 1위 · 2026-11-14~15</span>
               <h3>NASA Space Apps Challenge</h3>
               <p>
-                팀명 <strong>SNHS Alpha</strong>로 송내고등학교 알파 동아리
-                6명이 함께 참가했습니다.
+                송내고등학교 알파 동아리 6명이 팀 <strong>SNHS Alpha</strong>로
+                참가했습니다.
               </p>
-              <p>
+              <p class="team-list">
                 팀원: 이용진(팀장), 윤서진, 김용겸, 박형섭, 김민정, 유영준
-              </p>
-            </article>
-
-            <article class="content-card">
-              <span class="project-tag">준비 예정 · 2027년 1–2월</span>
-              <h3>정보기기운용기능사 자격증</h3>
-              <p>
-                2027년 1월부터 2월까지 정보기기운용기능사 자격증 취득을
-                목표로 준비할 예정입니다.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="section">
+      <section class="section" id="about">
         <div class="container">
           <div class="section-heading">
-            <p class="section-kicker">Contact</p>
-            <h2 class="section-title"><span>연락</span>하기</h2>
+            <p class="section-kicker">About &amp; skills</p>
+            <h2 class="section-title">Learning by <span>building</span></h2>
           </div>
+          <p class="section-copy">
+            송내고등학교에서 배우며 아이디어를 작은 프로젝트로 구현하고
+            있습니다. AI와 소프트웨어를 탐구하며 기초부터 차근차근 쌓아가고
+            있습니다.
+          </p>
+          <div class="skills" aria-label="관심 기술">
+            <article class="skill">
+              <h3>AI</h3>
+              <p>AI 활용과 새로운 가능성 탐구</p>
+            </article>
+            <article class="skill">
+              <h3>Software</h3>
+              <p>C 언어 · 학습 중</p>
+            </article>
+            <article class="skill">
+              <h3>Python</h3>
+              <p>기초 문법과 프로그래밍 · 학습 중</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
+      <section class="section section-alt" id="activities">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Beyond code</p>
+            <h2 class="section-title">Activities &amp; <span>Goals</span></h2>
+          </div>
+          <div class="activity-grid">
+            <article class="card">
+              <span class="card-tag">Songnae High School · Alpha</span>
+              <h3>알파 동아리</h3>
+              <p>동아리 팀원들과 함께 아이디어를 나누고 프로젝트에 참여합니다.</p>
+            </article>
+            <article class="card">
+              <span class="card-tag">2027년 1–2월 준비 예정</span>
+              <h3>정보기기운용기능사</h3>
+              <p>자격증 취득을 목표로 준비할 예정입니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Say hello</p>
+            <h2 class="section-title">Get in <span>Touch</span></h2>
+          </div>
           <div class="contact-card">
-            <p>
+            <div class="contact-item">
               이메일:
               <a href="mailto:friendlydeveloperlove@gmail.com">
                 friendlydeveloperlove@gmail.com
               </a>
-            </p>
-            <p>
+            </div>
+            <div class="contact-item">
               인스타그램:
               <a
                 href="https://www.instagram.com/yonggyeom2_3/"
@@ -962,16 +761,44 @@
               >
                 @yonggyeom2_3
               </a>
-            </p>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container">
-        <p> 김용겸</p>
+      <div class="container footer-inner">
+        <p>김용겸 · Developer Portfolio</p>
+        <p>Built with curiosity.</p>
       </div>
     </footer>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const menu = document.querySelector("#primary-menu");
+
+      function setMenuOpen(isOpen) {
+        menu.classList.toggle("is-open", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+      }
+
+      menuToggle.addEventListener("click", () => {
+        setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+      });
+
+      menu.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLAnchorElement) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setMenuOpen(false);
+        }
+      });
+    </script>
   </body>
 </html>

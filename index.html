@@ -262,7 +262,7 @@
       }
 
       .project-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .card {
@@ -849,7 +849,7 @@
       }
 
       .project-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .card {
@@ -867,9 +867,114 @@
       }
 
       .card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-5px);
         border-color: rgba(118, 224, 204, 0.34);
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      }
+
+      .button,
+      .menu a,
+      .back-to-top,
+      .language-switch button {
+        transition:
+          color 220ms ease,
+          background-color 220ms ease,
+          border-color 220ms ease,
+          transform 280ms cubic-bezier(0.2, 0.75, 0.25, 1),
+          box-shadow 280ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .hero-copy {
+        animation: arrive 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+
+      .hero-visual {
+        animation: arrive 850ms 100ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+
+      .visual-monogram {
+        animation: monogram-float 7s ease-in-out infinite;
+      }
+
+      .visual-orbit-one {
+        animation: orbit-breathe 8s ease-in-out infinite;
+      }
+
+      .visual-orbit-two {
+        animation: orbit-breathe 8s 1.2s ease-in-out infinite reverse;
+      }
+
+      .project-art:not(.project-art-reality):not(.project-art-time) .art-signal {
+        animation: signal-pulse 4.5s ease-in-out infinite;
+      }
+
+      .motion-ready .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 700ms cubic-bezier(0.2, 0.75, 0.25, 1),
+          transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+
+      .motion-ready .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes monogram-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      @keyframes orbit-breathe {
+        0%,
+        100% {
+          opacity: 0.68;
+        }
+
+        50% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes signal-pulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 0 14px rgba(247, 151, 110, 0.05),
+            0 0 0 30px rgba(247, 151, 110, 0.035),
+            0 0 44px rgba(247, 151, 110, 0.18);
+        }
+
+        50% {
+          box-shadow:
+            0 0 0 18px rgba(247, 151, 110, 0.07),
+            0 0 0 38px rgba(247, 151, 110, 0.045),
+            0 0 54px rgba(247, 151, 110, 0.28);
+        }
       }
 
       .project-card {
@@ -879,6 +984,65 @@
         align-items: stretch;
         gap: clamp(28px, 7vw, 88px);
         padding: clamp(25px, 5vw, 54px);
+      }
+
+      .project-card-featured {
+        grid-column: 1 / -1;
+      }
+
+      .project-card-compact {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .project-card-compact .project-content {
+        flex: 1;
+        padding: 0;
+      }
+
+      .project-card-compact .project-art {
+        width: 100%;
+        min-height: 210px;
+      }
+
+      .project-card-compact .art-title {
+        font-size: clamp(2.4rem, 4vw, 3.5rem);
+      }
+
+      .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .project-links .button {
+        margin-top: 0;
+      }
+
+      .project-status {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 18px !important;
+        padding: 12px 14px;
+        border: 1px solid rgba(238, 135, 120, 0.22);
+        border-radius: 9px;
+        color: #efb2a9 !important;
+        background: rgba(165, 63, 53, 0.1);
+        font-size: 0.8rem !important;
+      }
+
+      .project-status::before {
+        width: 7px;
+        height: 7px;
+        flex: 0 0 auto;
+        margin-top: 7px;
+        border-radius: 50%;
+        background: #e99383;
+        box-shadow: 0 0 12px rgba(233, 147, 131, 0.55);
+        content: "";
       }
 
       .project-content {
@@ -983,6 +1147,34 @@
           0 0 44px rgba(247, 151, 110, 0.22);
       }
 
+      .project-art-reality {
+        background:
+          radial-gradient(circle at 75% 30%, rgba(116, 95, 231, 0.42), transparent 25%),
+          linear-gradient(135deg, #211d3a, #111720 70%);
+      }
+
+      .project-art-reality .art-signal {
+        border-color: rgba(175, 157, 255, 0.7);
+        box-shadow:
+          0 0 0 14px rgba(175, 157, 255, 0.06),
+          0 0 0 30px rgba(175, 157, 255, 0.035),
+          0 0 44px rgba(175, 157, 255, 0.25);
+      }
+
+      .project-art-time {
+        background:
+          radial-gradient(circle at 78% 40%, rgba(81, 182, 198, 0.34), transparent 24%),
+          linear-gradient(135deg, #142d35, #111a21 70%);
+      }
+
+      .project-art-time .art-signal {
+        border-color: rgba(113, 218, 228, 0.7);
+        box-shadow:
+          0 0 0 14px rgba(113, 218, 228, 0.06),
+          0 0 0 30px rgba(113, 218, 228, 0.035),
+          0 0 44px rgba(113, 218, 228, 0.25);
+      }
+
       .award-card,
       .activity-card {
         position: relative;
@@ -1023,6 +1215,11 @@
         padding-top: 12px;
         border-top: 1px solid var(--line);
         font-size: 0.76rem !important;
+      }
+
+      .award-link {
+        align-self: flex-start;
+        margin-top: 18px !important;
       }
 
       .skills {
@@ -1116,9 +1313,14 @@
           right: -5px;
         }
 
-        .project-card {
+        .project-card-featured {
           grid-template-columns: minmax(0, 0.9fr) minmax(260px, 1.1fr);
           gap: 30px;
+        }
+
+        .project-card-compact {
+          display: flex;
+          flex-direction: column;
         }
 
         .journey-grid {
@@ -1216,6 +1418,10 @@
           padding: 24px;
         }
 
+        .project-card-featured {
+          grid-column: auto;
+        }
+
         .project-art {
           min-height: 260px;
         }
@@ -1308,6 +1514,11 @@
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
           animation-duration: 0.01ms !important;
+        }
+
+        .motion-ready .reveal {
+          opacity: 1;
+          transform: none;
         }
       }
     </style>
@@ -1438,7 +1649,7 @@
             </p>
           </div>
           <div class="project-grid">
-            <article class="card project-card">
+            <article class="card project-card project-card-featured">
               <div class="project-content">
                 <span class="card-tag" data-i18n="projects.lastPatrolTag">
                   웹 공포 게임 · 첫 프로젝트
@@ -1448,15 +1659,9 @@
                   송내고등학교 웹 프로그래밍 개발자 프로그램에서 만든 첫
                   게임입니다.
                 </p>
-                <a
-                  class="button button-secondary"
-                  href="https://mywave-space.web.app/last-patrol-v112-beta"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span data-i18n="projects.play">게임 플레이하기</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+                <p class="project-status" data-i18n="projects.lastPatrolStatus">
+                  현재 사이트에 접속할 수 없습니다. 나중에 해결할 예정입니다.
+                </p>
               </div>
               <div
                 class="project-art"
@@ -1473,6 +1678,78 @@
                   A STORY STARTS HERE
                 </span>
                 <span class="art-signal" aria-hidden="true"></span>
+              </div>
+            </article>
+            <article class="card project-card project-card-compact">
+              <div
+                class="project-art project-art-reality"
+                role="img"
+                aria-label="REALITY.exe 프로젝트 그래픽"
+                data-i18n-aria="projects.realityArtLabel"
+              >
+                <span class="art-grid" aria-hidden="true"></span>
+                <span class="art-eyebrow" data-i18n="projects.realityEyebrow">
+                  PERSONAL PROJECT
+                </span>
+                <span class="art-title">REALITY<br />.exe</span>
+                <span class="art-coordinate" data-i18n="projects.realityCaption">
+                  EXPLORE THE PROJECT
+                </span>
+                <span class="art-signal" aria-hidden="true"></span>
+              </div>
+              <div class="project-content">
+                <span class="card-tag" data-i18n="projects.realityTag">
+                  프로젝트
+                </span>
+                <h3>REALITY.exe</h3>
+                <p data-i18n="projects.realityDescription">
+                  REALITY.exe 프로젝트 페이지입니다.
+                </p>
+                <a
+                  class="button button-secondary"
+                  href="https://friendly-boy.github.io/REALITY.exe/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="projects.visit">프로젝트 보기</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+            <article class="card project-card project-card-compact">
+              <div
+                class="project-art project-art-time"
+                role="img"
+                aria-label="time_delivery 프로젝트 그래픽"
+                data-i18n-aria="projects.timeArtLabel"
+              >
+                <span class="art-grid" aria-hidden="true"></span>
+                <span class="art-eyebrow" data-i18n="projects.timeEyebrow">
+                  OPEN SOURCE REPOSITORY
+                </span>
+                <span class="art-title">TIME<br />DELIVERY</span>
+                <span class="art-coordinate" data-i18n="projects.timeCaption">
+                  VIEW ON GITHUB
+                </span>
+                <span class="art-signal" aria-hidden="true"></span>
+              </div>
+              <div class="project-content">
+                <span class="card-tag" data-i18n="projects.timeTag">
+                  GitHub 저장소
+                </span>
+                <h3>time_delivery</h3>
+                <p data-i18n="projects.timeDescription">
+                  GitHub에 공개된 time_delivery 프로젝트 저장소입니다.
+                </p>
+                <a
+                  class="button button-secondary"
+                  href="https://github.com/Friendly-boy/time_delivery"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="projects.repository">저장소 보기</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </article>
           </div>
@@ -1507,6 +1784,15 @@
               <p class="team-list" data-i18n="awards.team">
                 팀원: 이용진(팀장), 윤서진, 김용겸, 박형섭, 김민정, 유영준
               </p>
+              <a
+                class="button button-secondary award-link"
+                href="https://nasaspaceappschallenge.marulee.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="awards.site">수상 사이트 방문</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </article>
             <article class="card activity-card">
               <span class="journey-number" aria-hidden="true">02</span>
@@ -1640,10 +1926,25 @@
           "projects.lastPatrolTitle": "Last Patrol",
           "projects.lastPatrolDescription":
             "송내고등학교 웹 프로그래밍 개발자 프로그램에서 만든 첫 게임입니다.",
-          "projects.play": "게임 플레이하기",
+          "projects.lastPatrolStatus":
+            "현재 사이트에 접속할 수 없습니다. 나중에 해결할 예정입니다.",
           "projects.artLabel": "Last Patrol 프로젝트 그래픽",
           "projects.artEyebrow": "웹 게임 프로젝트",
           "projects.artCaption": "여기서 이야기가 시작됩니다",
+          "projects.realityArtLabel": "REALITY.exe 프로젝트 그래픽",
+          "projects.realityEyebrow": "개인 프로젝트",
+          "projects.realityCaption": "프로젝트 둘러보기",
+          "projects.realityTag": "개인 프로젝트",
+          "projects.realityDescription":
+            "REALITY.exe 프로젝트 페이지에서 자세한 내용을 확인할 수 있습니다.",
+          "projects.timeArtLabel": "time_delivery 프로젝트 그래픽",
+          "projects.timeEyebrow": "공개 저장소",
+          "projects.timeCaption": "GitHub에서 보기",
+          "projects.timeTag": "GitHub 저장소",
+          "projects.timeDescription":
+            "GitHub에 공개된 time_delivery 프로젝트 저장소입니다.",
+          "projects.visit": "프로젝트 보기",
+          "projects.repository": "저장소 보기",
           "awards.kicker": "수상 및 활동",
           "awards.title": "함께 도전하며 얻은 <span>경험</span>",
           "awards.tag": "고등부 1위 · 2026",
@@ -1651,6 +1952,7 @@
             "송내고등학교 알파 동아리 팀 <strong>SNHS Alpha</strong>로 참가해 고등부 1위를 수상했습니다.",
           "awards.team":
             "팀원: 이용진(팀장), 윤서진, 김용겸, 박형섭, 김민정, 유영준",
+          "awards.site": "수상 사이트 방문",
           "activities.tag": "송내고등학교 · 알파",
           "activities.club": "알파 동아리",
           "activities.clubDescription":
@@ -1706,10 +2008,25 @@
           "projects.lastPatrolTitle": "Last Patrol",
           "projects.lastPatrolDescription":
             "My first game, made through Songnae High School's web programming developer program.",
-          "projects.play": "Play the game",
+          "projects.lastPatrolStatus":
+            "This site is currently unavailable. I'll work on restoring access later.",
           "projects.artLabel": "Last Patrol project artwork",
           "projects.artEyebrow": "INTERACTIVE WEB GAME",
           "projects.artCaption": "A STORY STARTS HERE",
+          "projects.realityArtLabel": "REALITY.exe project artwork",
+          "projects.realityEyebrow": "PERSONAL PROJECT",
+          "projects.realityCaption": "EXPLORE THE PROJECT",
+          "projects.realityTag": "Personal project",
+          "projects.realityDescription":
+            "Visit the REALITY.exe project page to learn more.",
+          "projects.timeArtLabel": "time_delivery project artwork",
+          "projects.timeEyebrow": "PUBLIC REPOSITORY",
+          "projects.timeCaption": "VIEW ON GITHUB",
+          "projects.timeTag": "GitHub repository",
+          "projects.timeDescription":
+            "The public GitHub repository for time_delivery.",
+          "projects.visit": "Visit project",
+          "projects.repository": "View repository",
           "awards.kicker": "Recognition & activities",
           "awards.title": "Learning through <span>every challenge</span>",
           "awards.tag": "1st place, high school division · 2026",
@@ -1717,6 +2034,7 @@
             "Our Songnae High School Alpha club team, <strong>SNHS Alpha</strong>, participated and won first place in the high school division.",
           "awards.team":
             "Team: 이용진 (lead), 윤서진, 김용겸, 박형섭, 김민정, 유영준",
+          "awards.site": "Visit award site",
           "activities.tag": "Songnae High School · Alpha",
           "activities.club": "Alpha Club",
           "activities.clubDescription":
@@ -1836,6 +2154,43 @@
           setMenuOpen(false);
         }
       });
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (!reduceMotion && "IntersectionObserver" in window) {
+        const revealItems = document.querySelectorAll(
+          ".section-heading, .project-card, .journey-grid .card, .skills-copy, .contact-card",
+        );
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
+        );
+
+        document.documentElement.classList.add("motion-ready");
+        revealItems.forEach((element) => {
+          element.classList.add("reveal");
+          const siblings = Array.from(element.parentElement.children).filter(
+            (sibling) => sibling.matches(".card"),
+          );
+          const index = siblings.indexOf(element);
+          if (index >= 0) {
+            element.style.setProperty(
+              "--reveal-delay",
+              `${Math.min(index, 2) * 90}ms`,
+            );
+          }
+          revealObserver.observe(element);
+        });
+      }
 
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {

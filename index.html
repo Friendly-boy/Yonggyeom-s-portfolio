@@ -127,9 +127,8 @@
 
       .hero-inner {
         display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+        grid-template-columns: minmax(0, 1fr);
         align-items: center;
-        gap: clamp(48px, 8vw, 108px);
       }
 
       .hero-label {
@@ -209,75 +208,6 @@
         color: var(--accent);
       }
 
-      .editor {
-        overflow: hidden;
-        border: 1px solid #354047;
-        border-radius: 10px;
-        background: var(--surface);
-      }
-
-      .editor-bar {
-        display: flex;
-        min-height: 46px;
-        align-items: center;
-        gap: 7px;
-        padding: 0 16px;
-        border-bottom: 1px solid #303a40;
-        background: #20272e;
-      }
-
-      .editor-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-      }
-
-      .editor-dot-red {
-        background: #e47772;
-      }
-
-      .editor-dot-yellow {
-        background: #d8b66a;
-      }
-
-      .editor-dot-green {
-        background: #75b987;
-      }
-
-      .editor-filename {
-        margin-left: auto;
-        color: #889497;
-        font-family: "SFMono-Regular", Consolas, monospace;
-        font-size: 0.73rem;
-      }
-
-      .code {
-        overflow-x: auto;
-        margin: 0;
-        padding: 27px 25px 30px;
-        color: #dbe2e1;
-        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-        font-size: clamp(0.76rem, 1.2vw, 0.88rem);
-        line-height: 2;
-        white-space: pre;
-      }
-
-      .code-keyword {
-        color: #c792ea;
-      }
-
-      .code-variable {
-        color: #82d4cc;
-      }
-
-      .code-string {
-        color: #d8bd83;
-      }
-
-      .code-property {
-        color: #e2e8e6;
-      }
-
       .section {
         padding: 88px 0;
       }
@@ -323,6 +253,10 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
+      }
+
+      .project-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .card {
@@ -394,29 +328,14 @@
         font-size: 0.84rem !important;
       }
 
-      .skills {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .skill {
+      .skills-copy {
+        margin: 0;
         padding: 20px;
         border: 1px solid var(--line);
         border-radius: 8px;
         background: var(--surface);
-      }
-
-      .skill h3 {
-        margin: 0 0 5px;
-        color: var(--accent);
-        font-size: 1rem;
-      }
-
-      .skill p {
-        margin: 0;
         color: var(--muted);
-        font-size: 0.85rem;
+        font-size: 1rem;
       }
 
       .contact-card {
@@ -444,6 +363,37 @@
 
       .contact-item a:hover {
         color: var(--accent);
+      }
+
+      .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .language-switch {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+      }
+
+      .language-switch button {
+        padding: 5px 8px;
+        border: 0;
+        border-radius: 4px;
+        color: var(--muted);
+        background: transparent;
+        font: inherit;
+        font-size: 0.78rem;
+        cursor: pointer;
+      }
+
+      .language-switch button[aria-pressed="true"] {
+        color: #10201f;
+        background: var(--accent);
+        font-weight: 700;
       }
 
       .site-footer {
@@ -525,11 +475,6 @@
           font-size: 0.94rem;
         }
 
-        .code {
-          padding: 22px 18px 25px;
-          font-size: clamp(0.7rem, 3vw, 0.84rem);
-        }
-
         .section {
           padding: 68px 0;
         }
@@ -537,10 +482,6 @@
         .project-grid,
         .award-grid,
         .activity-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .skills {
           grid-template-columns: 1fr;
         }
 
@@ -573,23 +514,33 @@
     <header class="site-header">
       <div class="container nav">
         <a class="logo" href="#home" aria-label="YK 홈">YK.</a>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="메뉴 열기"
-          aria-expanded="false"
-          aria-controls="primary-menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
         <nav class="menu" id="primary-menu" aria-label="Primary navigation">
-          <a href="#home">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          <a href="#home" data-i18n="nav.home">Home</a>
+          <a href="#projects" data-i18n="nav.projects">Projects</a>
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
         </nav>
+        <div class="nav-controls">
+          <div class="language-switch" role="group" aria-label="언어 선택">
+            <button type="button" data-language="ko" aria-pressed="true">
+              한국어
+            </button>
+            <button type="button" data-language="en" aria-pressed="false">
+              English
+            </button>
+          </div>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="메뉴 열기"
+            aria-expanded="false"
+            aria-controls="primary-menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -597,61 +548,56 @@
       <section class="hero" id="home">
         <div class="container hero-inner">
           <div class="hero-copy">
-            <p class="hero-label">// DEVELOPER PORTFOLIO</p>
-            <h1>
+            <p class="hero-label" data-i18n="hero.label">
+              // DEVELOPER PORTFOLIO
+            </p>
+            <h1 data-i18n="hero.title">
               Building<br />
               Digital<br />
               <span>Experiences</span><br />
               That Matter
             </h1>
-            <p class="hero-description">
+            <p class="hero-description" data-i18n="hero.description">
               안녕하세요, 김용겸입니다. AI와 소프트웨어에 관심을 두고,
               떠오른 아이디어를 직접 만들며 배우고 있습니다.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#projects">
+              <a
+                class="button button-primary"
+                href="#projects"
+                data-i18n="hero.projects"
+              >
                 View Projects →
               </a>
-              <a class="button button-secondary" href="#contact">
+              <a
+                class="button button-secondary"
+                href="#contact"
+                data-i18n="hero.contact"
+              >
                 Get in Touch
               </a>
             </div>
           </div>
-
-          <aside class="editor" aria-label="개발자 정보 코드">
-            <div class="editor-bar" aria-hidden="true">
-              <span class="editor-dot editor-dot-red"></span>
-              <span class="editor-dot editor-dot-yellow"></span>
-              <span class="editor-dot editor-dot-green"></span>
-              <span class="editor-filename">developer.js</span>
-            </div>
-            <pre class="code"><code><span class="code-keyword">const</span> <span class="code-variable">developer</span> = {
-  <span class="code-property">name</span>: <span class="code-string">"김용겸"</span>,
-  <span class="code-property">interests</span>: [<span class="code-string">"AI"</span>, <span class="code-string">"Game Development"</span>],
-  <span class="code-property">project</span>: <span class="code-string">"Planet X"</span>
-};</code></pre>
-          </aside>
         </div>
       </section>
 
       <section class="section" id="projects">
         <div class="container">
           <div class="section-heading">
-            <p class="section-kicker">Selected work</p>
-            <h2 class="section-title">Featured <span>Projects</span></h2>
+            <p class="section-kicker" data-i18n="projects.kicker">
+              Selected work
+            </p>
+            <h2 class="section-title" data-i18n="projects.title">
+              Featured <span>Projects</span>
+            </h2>
           </div>
           <div class="project-grid">
-            <article class="card card-featured">
-              <span class="card-tag">AI · Game Development</span>
-              <h3>Planet X</h3>
-              <p>
-                AI와 게임 개발에 대한 관심을 담아 소개하는 프로젝트입니다.
-              </p>
-            </article>
             <article class="card">
-              <span class="card-tag">Web Horror Game</span>
-              <h3>Last Patrol</h3>
-              <p>
+              <span class="card-tag" data-i18n="projects.lastPatrolTag">
+                Web Horror Game
+              </span>
+              <h3 data-i18n="projects.lastPatrolTitle">Last Patrol</h3>
+              <p data-i18n="projects.lastPatrolDescription">
                 송내고등학교 AI 활용 웹 프로그래밍 개발자 프로그램에서 AI와
                 함께 만든 첫 게임입니다.
               </p>
@@ -661,7 +607,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                게임 플레이하기 ↗
+                <span data-i18n="projects.play">게임 플레이하기 ↗</span>
               </a>
             </article>
           </div>
@@ -671,18 +617,24 @@
       <section class="section section-alt" id="awards">
         <div class="container">
           <div class="section-heading">
-            <p class="section-kicker">Recognition</p>
-            <h2 class="section-title">Awards &amp; <span>Achievements</span></h2>
+            <p class="section-kicker" data-i18n="awards.kicker">
+              Recognition
+            </p>
+            <h2 class="section-title" data-i18n="awards.title">
+              Awards &amp; <span>Achievements</span>
+            </h2>
           </div>
           <div class="award-grid">
             <article class="card award-card">
-              <span class="card-tag">고등부 1위 · 2026-11-14~15</span>
+              <span class="card-tag" data-i18n="awards.tag">
+                고등부 1위 · 2026-11-14~15
+              </span>
               <h3>NASA Space Apps Challenge</h3>
-              <p>
+              <p data-i18n="awards.description">
                 송내고등학교 알파 동아리 6명이 팀 <strong>SNHS Alpha</strong>로
                 참가했습니다.
               </p>
-              <p class="team-list">
+              <p class="team-list" data-i18n="awards.team">
                 팀원: 이용진(팀장), 윤서진, 김용겸, 박형섭, 김민정, 유영준
               </p>
             </article>
@@ -693,27 +645,23 @@
       <section class="section" id="about">
         <div class="container">
           <div class="section-heading">
-            <p class="section-kicker">About &amp; skills</p>
-            <h2 class="section-title">Learning by <span>building</span></h2>
+            <p class="section-kicker" data-i18n="about.kicker">
+              About &amp; skills
+            </p>
+            <h2 class="section-title" data-i18n="about.title">
+              Learning by <span>building</span>
+            </h2>
           </div>
-          <p class="section-copy">
+          <p class="section-copy" data-i18n="about.description">
             송내고등학교에서 배우며 아이디어를 작은 프로젝트로 구현하고
             있습니다. AI와 소프트웨어를 탐구하며 기초부터 차근차근 쌓아가고
             있습니다.
           </p>
           <div class="skills" aria-label="관심 기술">
-            <article class="skill">
-              <h3>AI</h3>
-              <p>AI 활용과 새로운 가능성 탐구</p>
-            </article>
-            <article class="skill">
-              <h3>Software</h3>
-              <p>C 언어 · 학습 중</p>
-            </article>
-            <article class="skill">
-              <h3>Python</h3>
-              <p>기초 문법과 프로그래밍 · 학습 중</p>
-            </article>
+            <p class="skills-copy" data-i18n="about.skills">
+              Python, C 언어, JavaScript의 문법을 배우고 있으며, IDLE과 VS
+              Code 등을 사용하고 있습니다.
+            </p>
           </div>
         </div>
       </section>
@@ -721,19 +669,33 @@
       <section class="section section-alt" id="activities">
         <div class="container">
           <div class="section-heading">
-            <p class="section-kicker">Beyond code</p>
-            <h2 class="section-title">Activities &amp; <span>Goals</span></h2>
+            <p class="section-kicker" data-i18n="activities.kicker">
+              Beyond code
+            </p>
+            <h2 class="section-title" data-i18n="activities.title">
+              Activities &amp; <span>Goals</span>
+            </h2>
           </div>
           <div class="activity-grid">
             <article class="card">
-              <span class="card-tag">Songnae High School · Alpha</span>
-              <h3>알파 동아리</h3>
-              <p>동아리 팀원들과 함께 아이디어를 나누고 프로젝트에 참여합니다.</p>
+              <span class="card-tag" data-i18n="activities.tag">
+                Songnae High School · Alpha
+              </span>
+              <h3 data-i18n="activities.club">알파 동아리</h3>
+              <p data-i18n="activities.clubDescription">
+                동아리 팀원들과 함께 아이디어를 나누고 프로젝트에 참여합니다.
+              </p>
             </article>
             <article class="card">
-              <span class="card-tag">2027년 1–2월 준비 예정</span>
-              <h3>정보기기운용기능사</h3>
-              <p>자격증 취득을 목표로 준비할 예정입니다.</p>
+              <span class="card-tag" data-i18n="activities.certificateTag">
+                2027년 1–2월 준비 예정
+              </span>
+              <h3 data-i18n="activities.certificate">
+                정보기기운용기능사
+              </h3>
+              <p data-i18n="activities.certificateDescription">
+                자격증 취득을 목표로 준비할 예정입니다.
+              </p>
             </article>
           </div>
         </div>
@@ -742,18 +704,20 @@
       <section class="section" id="contact">
         <div class="container">
           <div class="section-heading">
-            <p class="section-kicker">Say hello</p>
-            <h2 class="section-title">Get in <span>Touch</span></h2>
+            <p class="section-kicker" data-i18n="contact.kicker">Say hello</p>
+            <h2 class="section-title" data-i18n="contact.title">
+              Get in <span>Touch</span>
+            </h2>
           </div>
           <div class="contact-card">
             <div class="contact-item">
-              이메일:
+              <span data-i18n="contact.email">이메일:</span>
               <a href="mailto:friendlydeveloperlove@gmail.com">
                 friendlydeveloperlove@gmail.com
               </a>
             </div>
             <div class="contact-item">
-              인스타그램:
+              <span data-i18n="contact.instagram">인스타그램:</span>
               <a
                 href="https://www.instagram.com/yonggyeom2_3/"
                 target="_blank"
@@ -769,19 +733,189 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>김용겸 · Developer Portfolio</p>
-        <p>Built with curiosity.</p>
+        <p data-i18n="footer.title">김용겸 · Developer Portfolio</p>
+        <p data-i18n="footer.tagline">Built with curiosity.</p>
       </div>
     </footer>
 
     <script>
+      const translations = {
+        ko: {
+          "nav.home": "홈",
+          "nav.projects": "프로젝트",
+          "nav.about": "소개",
+          "nav.contact": "연락처",
+          "hero.label": "// 개발자 포트폴리오",
+          "hero.title":
+            "중요한<br />디지털<br /><span>경험을</span><br />만듭니다",
+          "hero.description":
+            "안녕하세요, 김용겸입니다. 아이디어를 직접 만들며 배우고 있습니다.",
+          "hero.projects": "프로젝트 보기 →",
+          "hero.contact": "연락하기",
+          "projects.kicker": "작업물",
+          "projects.title": "주요 <span>프로젝트</span>",
+          "projects.lastPatrolTag": "웹 공포 게임",
+          "projects.lastPatrolTitle": "Last Patrol",
+          "projects.lastPatrolDescription":
+            "송내고등학교 AI 활용 웹 프로그래밍 개발자 프로그램에서 AI와 함께 만든 첫 게임입니다.",
+          "projects.play": "게임 플레이하기 ↗",
+          "awards.kicker": "수상 및 인정",
+          "awards.title": "수상 및 <span>성과</span>",
+          "awards.tag": "고등부 1위 · 2026-11-14~15",
+          "awards.description":
+            "송내고등학교 알파 동아리 6명이 팀 <strong>SNHS Alpha</strong>로 참가했습니다.",
+          "awards.team":
+            "팀원: 이용진(팀장), 윤서진, 김용겸, 박형섭, 김민정, 유영준",
+          "about.kicker": "소개 및 기술",
+          "about.title": "만들며 <span>배웁니다</span>",
+          "about.description":
+            "송내고등학교에서 배우며 아이디어를 작은 프로젝트로 구현하고 있습니다. AI와 소프트웨어를 탐구하며 기초부터 차근차근 쌓아가고 있습니다.",
+          "about.skills":
+            "Python, C 언어, JavaScript의 문법을 배우고 있으며, IDLE과 VS Code 등을 사용하고 있습니다.",
+          "activities.kicker": "코딩 외 활동",
+          "activities.title": "활동 및 <span>목표</span>",
+          "activities.tag": "송내고등학교 · 알파",
+          "activities.club": "알파 동아리",
+          "activities.clubDescription":
+            "동아리 팀원들과 함께 아이디어를 나누고 프로젝트에 참여합니다.",
+          "activities.certificateTag": "2027년 1–2월 준비 예정",
+          "activities.certificate": "정보기기운용기능사",
+          "activities.certificateDescription":
+            "자격증 취득을 목표로 준비할 예정입니다.",
+          "contact.kicker": "연락하기",
+          "contact.title": "연락 <span>주세요</span>",
+          "contact.email": "이메일:",
+          "contact.instagram": "인스타그램:",
+          "footer.title": "김용겸 · 개발자 포트폴리오",
+          "footer.tagline": "호기심으로 만들었습니다.",
+        },
+        en: {
+          "nav.home": "Home",
+          "nav.projects": "Projects",
+          "nav.about": "About",
+          "nav.contact": "Contact",
+          "hero.label": "// DEVELOPER PORTFOLIO",
+          "hero.title":
+            "Building<br />Digital<br /><span>Experiences</span><br />That Matter",
+          "hero.description":
+            "Hello, I'm Yonggyeom Kim. I'm learning by bringing my ideas to life.",
+          "hero.projects": "View Projects →",
+          "hero.contact": "Get in Touch",
+          "projects.kicker": "Selected work",
+          "projects.title": "Featured <span>Projects</span>",
+          "projects.lastPatrolTag": "Web Horror Game",
+          "projects.lastPatrolTitle": "Last Patrol",
+          "projects.lastPatrolDescription":
+            "My first game, created with AI through Songnae High School's AI-assisted web programming developer program.",
+          "projects.play": "Play the game ↗",
+          "awards.kicker": "Recognition",
+          "awards.title": "Awards &amp; <span>Achievements</span>",
+          "awards.tag": "1st place, high school division · Nov 14–15, 2026",
+          "awards.description":
+            "Six members of Songnae High School's Alpha club participated as team <strong>SNHS Alpha</strong>.",
+          "awards.team":
+            "Team members: 이용진 (lead), 윤서진, 김용겸, 박형섭, 김민정, 유영준",
+          "about.kicker": "About &amp; skills",
+          "about.title": "Learning by <span>building</span>",
+          "about.description":
+            "I study at Songnae High School and turn ideas into small projects. I'm exploring AI and software while building my skills step by step.",
+          "about.skills":
+            "I'm learning Python, C, and JavaScript syntax, and using tools such as IDLE and VS Code.",
+          "activities.kicker": "Beyond code",
+          "activities.title": "Activities &amp; <span>Goals</span>",
+          "activities.tag": "Songnae High School · Alpha",
+          "activities.club": "Alpha Club",
+          "activities.clubDescription":
+            "I share ideas with club members and take part in projects.",
+          "activities.certificateTag": "Preparing for Jan–Feb 2027",
+          "activities.certificate": "Information Equipment Operation Craftsman",
+          "activities.certificateDescription":
+            "I plan to prepare for the certification.",
+          "contact.kicker": "Say hello",
+          "contact.title": "Get in <span>Touch</span>",
+          "contact.email": "Email:",
+          "contact.instagram": "Instagram:",
+          "footer.title": "Yonggyeom Kim · Developer Portfolio",
+          "footer.tagline": "Built with curiosity.",
+        },
+      };
+
+      function setLanguage(language) {
+        document.documentElement.lang = language;
+        document.title =
+          language === "ko"
+            ? "김용겸 | 개발자 포트폴리오"
+            : "Yonggyeom Kim | Developer Portfolio";
+        document
+          .querySelector('meta[name="description"]')
+          .setAttribute(
+            "content",
+            language === "ko"
+              ? "김용겸의 개발 포트폴리오입니다."
+              : "Yonggyeom Kim's developer portfolio.",
+          );
+        document
+          .querySelectorAll("[data-i18n]")
+          .forEach((element) => {
+            element.innerHTML = translations[language][element.dataset.i18n];
+          });
+        document
+          .querySelectorAll("[data-language]")
+          .forEach((button) => {
+            button.setAttribute(
+              "aria-pressed",
+              String(button.dataset.language === language),
+            );
+          });
+        document
+          .querySelector(".language-switch")
+          .setAttribute(
+            "aria-label",
+            language === "ko" ? "언어 선택" : "Choose language",
+          );
+        document
+          .querySelector("#primary-menu")
+          .setAttribute(
+            "aria-label",
+            language === "ko" ? "주요 메뉴" : "Primary navigation",
+          );
+        document
+          .querySelector(".skills")
+          .setAttribute(
+            "aria-label",
+            language === "ko" ? "관심 기술" : "Technologies I'm learning",
+          );
+        menuToggle.setAttribute(
+          "aria-label",
+          language === "ko" ? "메뉴 열기" : "Open menu",
+        );
+      }
+
       const menuToggle = document.querySelector(".menu-toggle");
       const menu = document.querySelector("#primary-menu");
+
+      setLanguage("ko");
+
+      document.querySelectorAll("[data-language]").forEach((button) => {
+        button.addEventListener("click", () => {
+          setLanguage(button.dataset.language);
+        });
+      });
 
       function setMenuOpen(isOpen) {
         menu.classList.toggle("is-open", isOpen);
         menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+        const language = document.documentElement.lang;
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? language === "ko"
+              ? "메뉴 닫기"
+              : "Close menu"
+            : language === "ko"
+              ? "메뉴 열기"
+              : "Open menu",
+        );
       }
 
       menuToggle.addEventListener("click", () => {

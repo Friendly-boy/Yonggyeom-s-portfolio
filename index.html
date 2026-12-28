@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="김용겸의 개발 포트폴리오. AI와 소프트웨어로 아이디어를 만듭니다."
+      content="송내고등학교에서 프로그래밍을 배우고 작은 프로젝트를 만들어 가는 김용겸의 포트폴리오입니다."
     />
-    <meta name="theme-color" content="#101619" />
-    <title>김용겸 | Developer Portfolio</title>
+    <meta name="theme-color" content="#090f14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="김용겸 | 개발자 포트폴리오" />
+    <meta
+      property="og:description"
+      content="배우고, 만들고, 한 걸음씩 성장합니다."
+    />
+    <title>김용겸 | 개발자 포트폴리오</title>
     <style>
       :root {
         color-scheme: dark;
@@ -496,6 +502,801 @@
         }
       }
 
+      :root {
+        --background: #090f14;
+        --surface: #111a21;
+        --surface-raised: #17232b;
+        --text: #f3f6f7;
+        --muted: #a7b3b8;
+        --accent: #76e0cc;
+        --line: rgba(178, 205, 211, 0.14);
+        --content-width: 1160px;
+      }
+
+      body {
+        background:
+          radial-gradient(ellipse at 82% 7%, rgba(35, 91, 87, 0.16), transparent 34rem),
+          var(--background);
+        font-family:
+          Inter, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+        letter-spacing: -0.015em;
+      }
+
+      ::selection {
+        color: #071411;
+        background: var(--accent);
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 20;
+        top: 10px;
+        left: 10px;
+        transform: translateY(-160%);
+        padding: 10px 14px;
+        border-radius: 6px;
+        color: #071411;
+        background: var(--accent);
+        font-weight: 700;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .container {
+        width: min(var(--content-width), calc(100% - 64px));
+      }
+
+      .site-header {
+        border-bottom-color: var(--line);
+        background: rgba(9, 15, 20, 0.78);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        min-height: 78px;
+        gap: 32px;
+      }
+
+      .logo,
+      .footer-brand {
+        color: var(--text);
+        font-size: 1.45rem;
+        font-weight: 850;
+        letter-spacing: -0.09em;
+      }
+
+      .logo span,
+      .footer-brand span {
+        color: var(--accent);
+      }
+
+      .menu {
+        gap: clamp(18px, 2.5vw, 34px);
+        margin-left: auto;
+      }
+
+      .menu a {
+        position: relative;
+        padding: 8px 0;
+        color: #bbc5c8;
+        font-size: 0.83rem;
+        font-weight: 550;
+      }
+
+      .menu a::after {
+        position: absolute;
+        right: 0;
+        bottom: 1px;
+        left: 0;
+        height: 1px;
+        transform: scaleX(0);
+        transform-origin: left;
+        background: var(--accent);
+        content: "";
+        transition: transform 0.2s ease;
+      }
+
+      .menu a:hover::after,
+      .menu a:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .nav-controls {
+        gap: 14px;
+      }
+
+      .language-switch {
+        border-color: var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .language-switch button {
+        min-height: 30px;
+        padding-inline: 10px;
+        color: #aab7bb;
+        font-size: 0.7rem;
+      }
+
+      .language-switch button[aria-pressed="true"] {
+        color: #071411;
+        background: var(--accent);
+      }
+
+      .hero {
+        position: relative;
+        min-height: min(760px, calc(100svh - 78px));
+        overflow: hidden;
+        padding: 90px 0 100px;
+        border-bottom: 1px solid var(--line);
+        background:
+          radial-gradient(ellipse at 80% 47%, rgba(38, 103, 93, 0.16), transparent 33rem),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent 78%);
+      }
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.02fr) minmax(330px, 0.98fr);
+        gap: clamp(36px, 7vw, 92px);
+      }
+
+      .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 30px;
+        padding: 7px 12px;
+        border: 1px solid rgba(118, 224, 204, 0.22);
+        border-radius: 999px;
+        color: #c0d0d1;
+        background: rgba(118, 224, 204, 0.055);
+        font-family: inherit;
+        font-size: 0.78rem;
+        letter-spacing: 0;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 14px rgba(118, 224, 204, 0.8);
+      }
+
+      .hero-intro {
+        margin: 0 0 10px;
+        color: #aab7bb;
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+      }
+
+      .hero h1 {
+        font-size: clamp(3.4rem, 5.4vw, 5rem);
+        font-weight: 780;
+        letter-spacing: -0.085em;
+        line-height: 1.02;
+      }
+
+      .hero h1 span,
+      .hero-subtitle span {
+        color: var(--accent);
+      }
+
+      .hero-subtitle {
+        margin: 18px 0 0;
+        font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+        font-weight: 650;
+        letter-spacing: -0.06em;
+        line-height: 1.38;
+      }
+
+      .hero-description {
+        max-width: 470px;
+        margin-top: 21px;
+        color: var(--muted);
+        font-size: 0.98rem;
+        line-height: 1.9;
+      }
+
+      .hero-actions {
+        gap: 11px;
+        margin-top: 30px;
+      }
+
+      .button {
+        min-height: 48px;
+        gap: 10px;
+        padding: 11px 18px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+      }
+
+      .button-primary {
+        border-color: var(--accent);
+        color: #061411;
+        background: var(--accent);
+      }
+
+      .button-primary:hover {
+        border-color: #a0f1e2;
+        background: #a0f1e2;
+      }
+
+      .button-secondary {
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .hero-visual {
+        position: relative;
+        display: grid;
+        min-height: 420px;
+        place-items: center;
+        isolation: isolate;
+      }
+
+      .visual-orbit {
+        position: absolute;
+        z-index: -1;
+        width: min(36vw, 390px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(118, 224, 204, 0.15);
+        border-radius: 50%;
+        transform: rotate(-24deg) scaleY(0.65);
+      }
+
+      .visual-orbit-one {
+        box-shadow: 0 0 80px rgba(49, 146, 127, 0.1);
+      }
+
+      .visual-orbit-two {
+        width: min(30vw, 330px);
+        transform: rotate(38deg) scaleY(0.65);
+      }
+
+      .visual-monogram {
+        color: transparent;
+        font-size: clamp(11rem, 23vw, 20rem);
+        font-weight: 850;
+        letter-spacing: -0.13em;
+        line-height: 0.8;
+        -webkit-text-stroke: 1px rgba(215, 241, 238, 0.25);
+        user-select: none;
+      }
+
+      .visual-note {
+        position: absolute;
+        right: 0;
+        bottom: 12px;
+        display: grid;
+        min-width: 225px;
+        gap: 5px;
+        padding: 17px 20px;
+        border: 1px solid rgba(183, 214, 218, 0.18);
+        border-radius: 12px;
+        background: rgba(17, 26, 33, 0.88);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(12px);
+      }
+
+      .visual-note-label,
+      .art-eyebrow {
+        color: var(--accent);
+        font-size: 0.67rem;
+        font-weight: 750;
+        letter-spacing: 0.13em;
+      }
+
+      .visual-note strong {
+        font-size: 1.25rem;
+        letter-spacing: -0.04em;
+      }
+
+      .visual-note > span:last-child {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .visual-index {
+        position: absolute;
+        top: 18px;
+        right: 5px;
+        color: #78868c;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+      }
+
+      .section {
+        padding: clamp(78px, 10vw, 122px) 0;
+      }
+
+      .section-alt {
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.018);
+      }
+
+      .section-heading {
+        margin-bottom: 36px;
+      }
+
+      .section-kicker {
+        margin-bottom: 11px;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 4.2vw, 3rem);
+        font-weight: 720;
+        letter-spacing: -0.065em;
+        line-height: 1.28;
+      }
+
+      .section-lead {
+        margin: 13px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .project-grid,
+      .journey-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .card {
+        min-height: 0;
+        padding: 26px;
+        border-color: var(--line);
+        border-radius: 14px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 62%),
+          var(--surface);
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(118, 224, 204, 0.34);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      }
+
+      .project-card {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(320px, 1.2fr);
+        min-height: 350px;
+        align-items: stretch;
+        gap: clamp(28px, 7vw, 88px);
+        padding: clamp(25px, 5vw, 54px);
+      }
+
+      .project-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding-block: 16px;
+      }
+
+      .card-tag {
+        margin-bottom: 16px;
+        padding: 6px 10px;
+        border-color: rgba(118, 224, 204, 0.2);
+        border-radius: 999px;
+        color: #a5eedf;
+        background: rgba(118, 224, 204, 0.07);
+        font-size: 0.7rem;
+        font-weight: 650;
+      }
+
+      .card h3 {
+        margin-bottom: 10px;
+        font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+        letter-spacing: -0.055em;
+      }
+
+      .card p {
+        color: #aab7bb;
+        font-size: 0.9rem;
+        line-height: 1.85;
+      }
+
+      .project-content .button {
+        margin-top: 22px;
+      }
+
+      .project-art {
+        position: relative;
+        display: flex;
+        min-height: 270px;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+        padding: clamp(24px, 5vw, 50px);
+        border: 1px solid rgba(195, 220, 221, 0.14);
+        border-radius: 10px;
+        background:
+          radial-gradient(circle at 76% 34%, rgba(204, 101, 69, 0.35), transparent 20%),
+          radial-gradient(circle at 78% 58%, rgba(205, 96, 61, 0.16), transparent 37%),
+          linear-gradient(135deg, #1a2a31, #111a21 64%);
+      }
+
+      .art-grid {
+        position: absolute;
+        inset: 0;
+        opacity: 0.18;
+        background-image:
+          linear-gradient(rgba(196, 220, 222, 0.16) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(196, 220, 222, 0.16) 1px, transparent 1px);
+        background-size: 34px 34px;
+        mask-image: linear-gradient(110deg, transparent, #000 65%);
+      }
+
+      .art-eyebrow,
+      .art-title,
+      .art-coordinate,
+      .art-signal {
+        position: relative;
+      }
+
+      .art-title {
+        margin-top: 14px;
+        color: #f6f0e9;
+        font-size: clamp(2.4rem, 5.3vw, 4.8rem);
+        font-weight: 850;
+        letter-spacing: -0.07em;
+        line-height: 0.87;
+        text-shadow: 0 4px 35px rgba(4, 9, 12, 0.35);
+      }
+
+      .art-coordinate {
+        margin-top: 22px;
+        color: #b6c1c1;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+      }
+
+      .art-signal {
+        position: absolute;
+        top: 50%;
+        right: 14%;
+        width: 74px;
+        aspect-ratio: 1;
+        transform: translateY(-50%);
+        border: 1px solid rgba(247, 151, 110, 0.65);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 14px rgba(247, 151, 110, 0.05),
+          0 0 0 30px rgba(247, 151, 110, 0.035),
+          0 0 44px rgba(247, 151, 110, 0.22);
+      }
+
+      .award-card,
+      .activity-card {
+        position: relative;
+        overflow: hidden;
+        padding: 27px 24px;
+      }
+
+      .award-card {
+        border-color: rgba(219, 183, 110, 0.22);
+        background:
+          linear-gradient(145deg, rgba(219, 183, 110, 0.08), transparent 58%),
+          var(--surface);
+      }
+
+      .award-card .card-tag {
+        border-color: rgba(219, 183, 110, 0.25);
+        color: #efd18b;
+        background: rgba(219, 183, 110, 0.08);
+      }
+
+      .award-card h3 {
+        color: #f0dfb6;
+        font-size: 1.2rem;
+      }
+
+      .journey-number {
+        position: absolute;
+        top: 18px;
+        right: 20px;
+        color: rgba(206, 225, 225, 0.13);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      .team-list {
+        margin-top: auto !important;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 0.76rem !important;
+      }
+
+      .skills {
+        max-width: 820px;
+      }
+
+      .skills-copy {
+        padding: clamp(22px, 4vw, 34px);
+        border-color: var(--line);
+        border-radius: 12px;
+        color: #d3dddf;
+        background:
+          linear-gradient(110deg, rgba(118, 224, 204, 0.07), transparent 58%),
+          var(--surface);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        line-height: 1.9;
+      }
+
+      .contact-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.75fr);
+        align-items: end;
+        gap: 40px;
+      }
+
+      .contact-layout .section-heading {
+        margin: 0;
+      }
+
+      .contact-card {
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        padding: 26px;
+        border-color: var(--line);
+        border-radius: 14px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 65%),
+          var(--surface);
+      }
+
+      .contact-item {
+        display: grid;
+        gap: 5px;
+        color: #8f9da2;
+        font-size: 0.78rem;
+      }
+
+      .contact-item a {
+        width: fit-content;
+        color: var(--text);
+        font-size: 0.9rem;
+        text-decoration-color: rgba(118, 224, 204, 0.38);
+      }
+
+      .site-footer {
+        padding: 24px 0;
+        border-top-color: var(--line);
+        color: #89979c;
+        font-size: 0.78rem;
+      }
+
+      .footer-inner {
+        align-items: center;
+      }
+
+      .footer-brand {
+        font-size: 1.15rem;
+      }
+
+      .back-to-top {
+        color: #b8c5c7;
+        transition: color 0.18s ease;
+      }
+
+      .back-to-top:hover {
+        color: var(--accent);
+      }
+
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+          gap: 24px;
+        }
+
+        .hero-visual {
+          min-height: 350px;
+        }
+
+        .visual-note {
+          right: -5px;
+        }
+
+        .project-card {
+          grid-template-columns: minmax(0, 0.9fr) minmax(260px, 1.1fr);
+          gap: 30px;
+        }
+
+        .journey-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        .container {
+          width: min(var(--content-width), calc(100% - 40px));
+        }
+
+        .nav {
+          min-height: 70px;
+          gap: 14px;
+        }
+
+        .nav-controls {
+          margin-left: auto;
+          gap: 9px;
+        }
+
+        .menu {
+          z-index: 2;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          gap: 0;
+          padding: 10px 20px 16px;
+          border-bottom: 1px solid var(--line);
+          background: rgba(9, 15, 20, 0.97);
+          backdrop-filter: blur(18px);
+        }
+
+        .menu.is-open {
+          display: flex;
+        }
+
+        .menu a {
+          padding: 13px 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .menu a:last-child {
+          border-bottom: 0;
+        }
+
+        .menu a::after {
+          display: none;
+        }
+
+        .hero {
+          min-height: 0;
+          padding: 76px 0 64px;
+        }
+
+        .hero-inner {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 35px;
+        }
+
+        .hero h1 {
+          font-size: clamp(2.8rem, 12vw, 4.4rem);
+        }
+
+        .hero-visual {
+          min-height: 290px;
+        }
+
+        .visual-orbit {
+          width: min(70vw, 320px);
+        }
+
+        .visual-orbit-two {
+          width: min(58vw, 260px);
+        }
+
+        .visual-monogram {
+          font-size: clamp(12rem, 52vw, 17rem);
+        }
+
+        .visual-note {
+          right: 0;
+          bottom: 2px;
+        }
+
+        .section {
+          padding: 76px 0;
+        }
+
+        .project-card {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 28px;
+          padding: 24px;
+        }
+
+        .project-art {
+          min-height: 260px;
+        }
+
+        .journey-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .contact-layout {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 28px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          width: min(var(--content-width), calc(100% - 32px));
+        }
+
+        .logo {
+          font-size: 1.3rem;
+        }
+
+        .language-switch {
+          gap: 1px;
+          padding: 3px;
+        }
+
+        .language-switch button {
+          padding-inline: 8px;
+          font-size: 0.66rem;
+        }
+
+        .menu-toggle {
+          width: 38px;
+          height: 38px;
+          padding: 8px;
+        }
+
+        .hero {
+          padding-top: 60px;
+        }
+
+        .hero-label {
+          margin-bottom: 24px;
+          font-size: 0.71rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.65rem;
+        }
+
+        .hero-description {
+          font-size: 0.9rem;
+        }
+
+        .hero-visual {
+          min-height: 250px;
+        }
+
+        .visual-note {
+          min-width: 200px;
+          padding: 14px 16px;
+        }
+
+        .footer-inner {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          align-items: center;
+          gap: 9px 14px;
+        }
+
+        .footer-inner p {
+          text-align: right;
+        }
+
+        .back-to-top {
+          grid-column: 1 / -1;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -504,24 +1305,47 @@
         *,
         *::before,
         *::after {
+          scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">
+      본문으로 바로가기
+    </a>
     <header class="site-header">
       <div class="container nav">
-        <a class="logo" href="#home" aria-label="YK 홈">YK.</a>
-        <nav class="menu" id="primary-menu" aria-label="Primary navigation">
+        <a
+          class="logo"
+          href="#home"
+          aria-label="YK 홈"
+          data-i18n-aria="nav.logo"
+        >
+          YK<span>.</span>
+        </a>
+        <nav
+          class="menu"
+          id="primary-menu"
+          aria-label="Primary navigation"
+          data-i18n-aria="nav.label"
+        >
           <a href="#home" data-i18n="nav.home">Home</a>
           <a href="#projects" data-i18n="nav.projects">Projects</a>
           <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#journey" data-i18n="nav.journey">Journey</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
         </nav>
         <div class="nav-controls">
-          <div class="language-switch" role="group" aria-label="언어 선택">
+          <div
+            class="language-switch"
+            role="group"
+            aria-label="언어 선택"
+            data-i18n-aria="language.label"
+          >
             <button type="button" data-language="ko" aria-pressed="true">
               한국어
             </button>
@@ -533,6 +1357,7 @@
             class="menu-toggle"
             type="button"
             aria-label="메뉴 열기"
+            data-i18n-aria="menu.open"
             aria-expanded="false"
             aria-controls="primary-menu"
           >
@@ -544,149 +1369,157 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero" id="home">
         <div class="container hero-inner">
           <div class="hero-copy">
-            <p class="hero-label" data-i18n="hero.label">
-              // DEVELOPER PORTFOLIO
+            <p class="hero-label">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.label">송내고등학교 · 개발 학습 중</span>
             </p>
-            <h1 data-i18n="hero.title">
-              Building<br />
-              Digital<br />
-              <span>Experiences</span><br />
-              That Matter
-            </h1>
+            <p class="hero-intro" data-i18n="hero.intro">안녕하세요, 저는</p>
+            <h1 data-i18n="hero.title">김용겸입니다<span>.</span></h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              배우고, 만들고,<br />
+              <span>한 걸음씩 성장합니다.</span>
+            </p>
             <p class="hero-description" data-i18n="hero.description">
-              안녕하세요, 김용겸입니다. AI와 소프트웨어에 관심을 두고,
-              떠오른 아이디어를 직접 만들며 배우고 있습니다.
+              프로그래밍을 배우며 아이디어를 작은 프로젝트로 직접 구현하고
+              있습니다.
             </p>
             <div class="hero-actions">
               <a
                 class="button button-primary"
                 href="#projects"
-                data-i18n="hero.projects"
               >
-                View Projects →
+                <span data-i18n="hero.projects">프로젝트 보기</span>
+                <span aria-hidden="true">↗</span>
               </a>
               <a
                 class="button button-secondary"
                 href="#contact"
                 data-i18n="hero.contact"
               >
-                Get in Touch
+                <span data-i18n="hero.contact">연락하기</span>
               </a>
             </div>
           </div>
+          <aside
+            class="hero-visual"
+            aria-label="대표 프로젝트 미리보기"
+            data-i18n-aria="hero.visualLabel"
+          >
+            <div class="visual-orbit visual-orbit-one" aria-hidden="true"></div>
+            <div class="visual-orbit visual-orbit-two" aria-hidden="true"></div>
+            <div class="visual-monogram" aria-hidden="true">YK</div>
+            <div class="visual-note">
+              <span class="visual-note-label" data-i18n="hero.visualLabel">
+                대표 프로젝트
+              </span>
+              <strong>Last Patrol</strong>
+              <span data-i18n="hero.visualCaption">첫 웹 게임 프로젝트</span>
+            </div>
+            <span class="visual-index" aria-hidden="true">01</span>
+          </aside>
         </div>
       </section>
 
-      <section class="section" id="projects">
+      <section class="section" id="projects" aria-labelledby="projects-title">
         <div class="container">
           <div class="section-heading">
             <p class="section-kicker" data-i18n="projects.kicker">
               Selected work
             </p>
-            <h2 class="section-title" data-i18n="projects.title">
-              Featured <span>Projects</span>
+            <h2 class="section-title" id="projects-title" data-i18n="projects.title">
+              직접 만든 <span>프로젝트</span>
             </h2>
+            <p class="section-lead" data-i18n="projects.lead">
+              배우고 시도한 것을 작은 결과물로 남기고 있습니다.
+            </p>
           </div>
           <div class="project-grid">
-            <article class="card">
-              <span class="card-tag" data-i18n="projects.lastPatrolTag">
-                Web Horror Game
-              </span>
-              <h3 data-i18n="projects.lastPatrolTitle">Last Patrol</h3>
-              <p data-i18n="projects.lastPatrolDescription">
-                송내고등학교 AI 활용 웹 프로그래밍 개발자 프로그램에서 AI와
-                함께 만든 첫 게임입니다.
-              </p>
-              <a
-                class="button button-secondary"
-                href="https://mywave-space.web.app/last-patrol-v112-beta"
-                target="_blank"
-                rel="noopener noreferrer"
+            <article class="card project-card">
+              <div class="project-content">
+                <span class="card-tag" data-i18n="projects.lastPatrolTag">
+                  웹 공포 게임 · 첫 프로젝트
+                </span>
+                <h3 data-i18n="projects.lastPatrolTitle">Last Patrol</h3>
+                <p data-i18n="projects.lastPatrolDescription">
+                  송내고등학교 웹 프로그래밍 개발자 프로그램에서 만든 첫
+                  게임입니다.
+                </p>
+                <a
+                  class="button button-secondary"
+                  href="https://mywave-space.web.app/last-patrol-v112-beta"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="projects.play">게임 플레이하기</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div
+                class="project-art"
+                role="img"
+                aria-label="Last Patrol 프로젝트 그래픽"
+                data-i18n-aria="projects.artLabel"
               >
-                <span data-i18n="projects.play">게임 플레이하기 ↗</span>
-              </a>
+                <span class="art-grid" aria-hidden="true"></span>
+                <span class="art-eyebrow" data-i18n="projects.artEyebrow">
+                  INTERACTIVE WEB GAME
+                </span>
+                <span class="art-title">LAST<br />PATROL</span>
+                <span class="art-coordinate" data-i18n="projects.artCaption">
+                  A STORY STARTS HERE
+                </span>
+                <span class="art-signal" aria-hidden="true"></span>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section section-alt" id="awards">
+      <section
+        class="section section-alt"
+        id="journey"
+        aria-labelledby="journey-title"
+      >
         <div class="container">
           <div class="section-heading">
             <p class="section-kicker" data-i18n="awards.kicker">
-              Recognition
+              수상 및 활동
             </p>
-            <h2 class="section-title" data-i18n="awards.title">
-              Awards &amp; <span>Achievements</span>
+            <h2 class="section-title" id="journey-title" data-i18n="awards.title">
+              함께 도전하며 얻은 <span>경험</span>
             </h2>
           </div>
-          <div class="award-grid">
+          <div class="journey-grid">
             <article class="card award-card">
+              <span class="journey-number" aria-hidden="true">01</span>
               <span class="card-tag" data-i18n="awards.tag">
-                고등부 1위 · 2026-11-14~15
+                고등부 1위 · 2026
               </span>
               <h3>NASA Space Apps Challenge</h3>
               <p data-i18n="awards.description">
-                송내고등학교 알파 동아리 6명이 팀 <strong>SNHS Alpha</strong>로
-                참가했습니다.
+                송내고등학교 알파 동아리 팀 <strong>SNHS Alpha</strong>로
+                참가해 고등부 1위를 수상했습니다.
               </p>
               <p class="team-list" data-i18n="awards.team">
                 팀원: 이용진(팀장), 윤서진, 김용겸, 박형섭, 김민정, 유영준
               </p>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="about">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker" data-i18n="about.kicker">
-              About &amp; skills
-            </p>
-            <h2 class="section-title" data-i18n="about.title">
-              Learning by <span>building</span>
-            </h2>
-          </div>
-          <p class="section-copy" data-i18n="about.description">
-            송내고등학교에서 배우며 아이디어를 작은 프로젝트로 구현하고
-            있습니다. AI와 소프트웨어를 탐구하며 기초부터 차근차근 쌓아가고
-            있습니다.
-          </p>
-          <div class="skills" aria-label="관심 기술">
-            <p class="skills-copy" data-i18n="about.skills">
-              Python, C 언어, JavaScript의 문법을 배우고 있으며, IDLE과 VS
-              Code 등을 사용하고 있습니다.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-alt" id="activities">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker" data-i18n="activities.kicker">
-              Beyond code
-            </p>
-            <h2 class="section-title" data-i18n="activities.title">
-              Activities &amp; <span>Goals</span>
-            </h2>
-          </div>
-          <div class="activity-grid">
-            <article class="card">
+            <article class="card activity-card">
+              <span class="journey-number" aria-hidden="true">02</span>
               <span class="card-tag" data-i18n="activities.tag">
-                Songnae High School · Alpha
+                송내고등학교 · 알파
               </span>
               <h3 data-i18n="activities.club">알파 동아리</h3>
               <p data-i18n="activities.clubDescription">
-                동아리 팀원들과 함께 아이디어를 나누고 프로젝트에 참여합니다.
+                동아리 팀원들과 아이디어를 나누고 프로젝트에 참여하고 있습니다.
               </p>
             </article>
-            <article class="card">
+            <article class="card activity-card">
+              <span class="journey-number" aria-hidden="true">03</span>
               <span class="card-tag" data-i18n="activities.certificateTag">
                 2027년 1–2월 준비 예정
               </span>
@@ -701,13 +1534,47 @@
         </div>
       </section>
 
-      <section class="section" id="contact">
+      <section class="section" id="about" aria-labelledby="about-title">
         <div class="container">
           <div class="section-heading">
-            <p class="section-kicker" data-i18n="contact.kicker">Say hello</p>
-            <h2 class="section-title" data-i18n="contact.title">
-              Get in <span>Touch</span>
+            <p class="section-kicker" data-i18n="about.kicker">
+              About &amp; skills
+            </p>
+            <h2 class="section-title" id="about-title" data-i18n="about.title">
+              배움은 계속되고, <span>만들기는 직접</span>
             </h2>
+          </div>
+          <p class="section-copy" data-i18n="about.description">
+            송내고등학교에서 프로그래밍의 기초를 배우며, 궁금한 것을 직접
+            만들어 보고 있습니다. 아직 배울 것이 많지만 매일 조금씩 나아가는
+            과정을 소중히 생각합니다.
+          </p>
+          <div
+            class="skills"
+            aria-label="배우고 있는 기술"
+            data-i18n-aria="about.skillsLabel"
+          >
+            <p class="skills-intro" data-i18n="about.skillsIntro">
+              현재 기초부터 차근차근 배우는 중입니다.
+            </p>
+            <p class="skills-copy" data-i18n="about.skills">
+              Python, C 언어, JavaScript 등 여러 프로그래밍 언어의 문법을
+              배우고 있으며, IDLE과 VS Code를 사용하고 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="container contact-layout">
+          <div class="section-heading">
+            <p class="section-kicker" data-i18n="contact.kicker">연락하기</p>
+            <h2 class="section-title" id="contact-title" data-i18n="contact.title">
+              다음 이야기는<br /><span>함께 만들어 봐요.</span>
+            </h2>
+            <p class="section-lead" data-i18n="contact.description">
+              프로젝트나 아이디어에 관해 편하게 연락해 주세요.
+            </p>
           </div>
           <div class="contact-card">
             <div class="contact-item">
@@ -733,110 +1600,147 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p data-i18n="footer.title">김용겸 · Developer Portfolio</p>
-        <p data-i18n="footer.tagline">Built with curiosity.</p>
+        <a class="footer-brand" href="#home">YK<span>.</span></a>
+        <p data-i18n="footer.title">김용겸 · 개발자 포트폴리오</p>
+        <a class="back-to-top" href="#home" data-i18n="footer.top">
+          위로 올라가기 ↑
+        </a>
       </div>
     </footer>
 
     <script>
       const translations = {
         ko: {
+          "skip": "본문으로 바로가기",
+          "nav.label": "주요 메뉴",
+          "nav.logo": "YK 홈",
           "nav.home": "홈",
           "nav.projects": "프로젝트",
           "nav.about": "소개",
-          "nav.contact": "연락처",
-          "hero.label": "// 개발자 포트폴리오",
-          "hero.title":
-            "중요한<br />디지털<br /><span>경험을</span><br />만듭니다",
+          "nav.journey": "경험",
+          "nav.contact": "연락",
+          "language.label": "언어 선택",
+          "menu.open": "메뉴 열기",
+          "menu.close": "메뉴 닫기",
+          "hero.label": "송내고등학교 · 개발 학습 중",
+          "hero.intro": "안녕하세요, 저는",
+          "hero.title": "김용겸입니다<span>.</span>",
+          "hero.subtitle": "배우고, 만들고,<br /><span>한 걸음씩 성장합니다.</span>",
           "hero.description":
-            "안녕하세요, 김용겸입니다. 아이디어를 직접 만들며 배우고 있습니다.",
-          "hero.projects": "프로젝트 보기 →",
+            "프로그래밍을 배우며 아이디어를 작은 프로젝트로 직접 구현하고 있습니다.",
+          "hero.projects": "프로젝트 보기",
           "hero.contact": "연락하기",
-          "projects.kicker": "작업물",
-          "projects.title": "주요 <span>프로젝트</span>",
-          "projects.lastPatrolTag": "웹 공포 게임",
+          "hero.visualLabel": "대표 프로젝트 미리보기",
+          "hero.visualCaption": "첫 웹 게임 프로젝트",
+          "projects.kicker": "만들어 본 것",
+          "projects.title": "직접 만든 <span>프로젝트</span>",
+          "projects.lead":
+            "배우고 시도한 것을 작은 결과물로 남기고 있습니다.",
+          "projects.lastPatrolTag": "웹 공포 게임 · 첫 프로젝트",
           "projects.lastPatrolTitle": "Last Patrol",
           "projects.lastPatrolDescription":
-            "송내고등학교 AI 활용 웹 프로그래밍 개발자 프로그램에서 AI와 함께 만든 첫 게임입니다.",
-          "projects.play": "게임 플레이하기 ↗",
-          "awards.kicker": "수상 및 인정",
-          "awards.title": "수상 및 <span>성과</span>",
-          "awards.tag": "고등부 1위 · 2026-11-14~15",
+            "송내고등학교 웹 프로그래밍 개발자 프로그램에서 만든 첫 게임입니다.",
+          "projects.play": "게임 플레이하기",
+          "projects.artLabel": "Last Patrol 프로젝트 그래픽",
+          "projects.artEyebrow": "웹 게임 프로젝트",
+          "projects.artCaption": "여기서 이야기가 시작됩니다",
+          "awards.kicker": "수상 및 활동",
+          "awards.title": "함께 도전하며 얻은 <span>경험</span>",
+          "awards.tag": "고등부 1위 · 2026",
           "awards.description":
-            "송내고등학교 알파 동아리 6명이 팀 <strong>SNHS Alpha</strong>로 참가했습니다.",
+            "송내고등학교 알파 동아리 팀 <strong>SNHS Alpha</strong>로 참가해 고등부 1위를 수상했습니다.",
           "awards.team":
             "팀원: 이용진(팀장), 윤서진, 김용겸, 박형섭, 김민정, 유영준",
-          "about.kicker": "소개 및 기술",
-          "about.title": "만들며 <span>배웁니다</span>",
-          "about.description":
-            "송내고등학교에서 배우며 아이디어를 작은 프로젝트로 구현하고 있습니다. AI와 소프트웨어를 탐구하며 기초부터 차근차근 쌓아가고 있습니다.",
-          "about.skills":
-            "Python, C 언어, JavaScript의 문법을 배우고 있으며, IDLE과 VS Code 등을 사용하고 있습니다.",
-          "activities.kicker": "코딩 외 활동",
-          "activities.title": "활동 및 <span>목표</span>",
           "activities.tag": "송내고등학교 · 알파",
           "activities.club": "알파 동아리",
           "activities.clubDescription":
-            "동아리 팀원들과 함께 아이디어를 나누고 프로젝트에 참여합니다.",
+            "동아리 팀원들과 아이디어를 나누고 프로젝트에 참여하고 있습니다.",
           "activities.certificateTag": "2027년 1–2월 준비 예정",
           "activities.certificate": "정보기기운용기능사",
           "activities.certificateDescription":
             "자격증 취득을 목표로 준비할 예정입니다.",
+          "about.kicker": "소개 및 기술",
+          "about.title": "배움은 계속되고, <span>만들기는 직접</span>",
+          "about.description":
+            "송내고등학교에서 프로그래밍의 기초를 배우며, 궁금한 것을 직접 만들어 보고 있습니다. 아직 배울 것이 많지만 매일 조금씩 나아가는 과정을 소중히 생각합니다.",
+          "about.skillsLabel": "배우고 있는 기술",
+          "about.skillsIntro": "현재 기초부터 차근차근 배우는 중입니다.",
+          "about.skills":
+            "Python, C 언어, JavaScript 등 여러 프로그래밍 언어의 문법을 배우고 있으며, IDLE과 VS Code를 사용하고 있습니다.",
           "contact.kicker": "연락하기",
-          "contact.title": "연락 <span>주세요</span>",
-          "contact.email": "이메일:",
-          "contact.instagram": "인스타그램:",
+          "contact.title": "다음 이야기는<br /><span>함께 만들어 봐요.</span>",
+          "contact.description":
+            "프로젝트나 아이디어에 관해 편하게 연락해 주세요.",
+          "contact.email": "이메일",
+          "contact.instagram": "인스타그램",
           "footer.title": "김용겸 · 개발자 포트폴리오",
-          "footer.tagline": "호기심으로 만들었습니다.",
+          "footer.top": "위로 올라가기 ↑",
         },
         en: {
+          "skip": "Skip to content",
+          "nav.label": "Main navigation",
+          "nav.logo": "YK home",
           "nav.home": "Home",
           "nav.projects": "Projects",
           "nav.about": "About",
+          "nav.journey": "Journey",
           "nav.contact": "Contact",
-          "hero.label": "// DEVELOPER PORTFOLIO",
-          "hero.title":
-            "Building<br />Digital<br /><span>Experiences</span><br />That Matter",
+          "language.label": "Choose language",
+          "menu.open": "Open menu",
+          "menu.close": "Close menu",
+          "hero.label": "Songnae High School · Learning to code",
+          "hero.intro": "Hi, I'm",
+          "hero.title": "Yonggyeom<span>.</span>",
+          "hero.subtitle": "Learning. Building.<br /><span>Growing one step at a time.</span>",
           "hero.description":
-            "Hello, I'm Yonggyeom Kim. I'm learning by bringing my ideas to life.",
-          "hero.projects": "View Projects →",
-          "hero.contact": "Get in Touch",
-          "projects.kicker": "Selected work",
-          "projects.title": "Featured <span>Projects</span>",
-          "projects.lastPatrolTag": "Web Horror Game",
+            "I'm learning programming by turning ideas into small projects.",
+          "hero.projects": "Explore projects",
+          "hero.contact": "Get in touch",
+          "hero.visualLabel": "Featured project preview",
+          "hero.visualCaption": "My first web game",
+          "projects.kicker": "Things I've made",
+          "projects.title": "Projects I've <span>built</span>",
+          "projects.lead":
+            "I turn what I learn and try into small, tangible projects.",
+          "projects.lastPatrolTag": "Web horror game · First project",
           "projects.lastPatrolTitle": "Last Patrol",
           "projects.lastPatrolDescription":
-            "My first game, created with AI through Songnae High School's AI-assisted web programming developer program.",
-          "projects.play": "Play the game ↗",
-          "awards.kicker": "Recognition",
-          "awards.title": "Awards &amp; <span>Achievements</span>",
-          "awards.tag": "1st place, high school division · Nov 14–15, 2026",
+            "My first game, made through Songnae High School's web programming developer program.",
+          "projects.play": "Play the game",
+          "projects.artLabel": "Last Patrol project artwork",
+          "projects.artEyebrow": "INTERACTIVE WEB GAME",
+          "projects.artCaption": "A STORY STARTS HERE",
+          "awards.kicker": "Recognition & activities",
+          "awards.title": "Learning through <span>every challenge</span>",
+          "awards.tag": "1st place, high school division · 2026",
           "awards.description":
-            "Six members of Songnae High School's Alpha club participated as team <strong>SNHS Alpha</strong>.",
+            "Our Songnae High School Alpha club team, <strong>SNHS Alpha</strong>, participated and won first place in the high school division.",
           "awards.team":
-            "Team members: 이용진 (lead), 윤서진, 김용겸, 박형섭, 김민정, 유영준",
-          "about.kicker": "About &amp; skills",
-          "about.title": "Learning by <span>building</span>",
-          "about.description":
-            "I study at Songnae High School and turn ideas into small projects. I'm exploring AI and software while building my skills step by step.",
-          "about.skills":
-            "I'm learning Python, C, and JavaScript syntax, and using tools such as IDLE and VS Code.",
-          "activities.kicker": "Beyond code",
-          "activities.title": "Activities &amp; <span>Goals</span>",
+            "Team: 이용진 (lead), 윤서진, 김용겸, 박형섭, 김민정, 유영준",
           "activities.tag": "Songnae High School · Alpha",
           "activities.club": "Alpha Club",
           "activities.clubDescription":
             "I share ideas with club members and take part in projects.",
-          "activities.certificateTag": "Preparing for Jan–Feb 2027",
+          "activities.certificateTag": "Planning to prepare in Jan–Feb 2027",
           "activities.certificate": "Information Equipment Operation Craftsman",
           "activities.certificateDescription":
             "I plan to prepare for the certification.",
+          "about.kicker": "About & skills",
+          "about.title": "Learning by building, <span>growing step by step</span>",
+          "about.description":
+            "I study programming fundamentals at Songnae High School and try building the things I'm curious about. I still have a lot to learn, and value making a little progress every day.",
+          "about.skillsLabel": "Technologies I'm learning",
+          "about.skillsIntro": "Learning the fundamentals one step at a time.",
+          "about.skills":
+            "I'm learning Python, C, and JavaScript syntax, and using tools such as IDLE and VS Code.",
           "contact.kicker": "Say hello",
-          "contact.title": "Get in <span>Touch</span>",
-          "contact.email": "Email:",
-          "contact.instagram": "Instagram:",
+          "contact.title": "Let's create<br /><span>something together.</span>",
+          "contact.description":
+            "Feel free to reach out about a project or an idea.",
+          "contact.email": "Email",
+          "contact.instagram": "Instagram",
           "footer.title": "Yonggyeom Kim · Developer Portfolio",
-          "footer.tagline": "Built with curiosity.",
+          "footer.top": "Back to top ↑",
         },
       };
 
@@ -855,6 +1759,30 @@
               : "Yonggyeom Kim's developer portfolio.",
           );
         document
+          .querySelector('meta[property="og:title"]')
+          .setAttribute(
+            "content",
+            language === "ko"
+              ? "김용겸 | 개발자 포트폴리오"
+              : "Yonggyeom Kim | Developer Portfolio",
+          );
+        document
+          .querySelector('meta[property="og:description"]')
+          .setAttribute(
+            "content",
+            language === "ko"
+              ? "배우고, 만들고, 한 걸음씩 성장합니다."
+              : "Learning, building, and growing one step at a time.",
+          );
+        document
+          .querySelectorAll("[data-i18n-aria]")
+          .forEach((element) => {
+            element.setAttribute(
+              "aria-label",
+              translations[language][element.dataset.i18nAria],
+            );
+          });
+        document
           .querySelectorAll("[data-i18n]")
           .forEach((element) => {
             element.innerHTML = translations[language][element.dataset.i18n];
@@ -867,27 +1795,13 @@
               String(button.dataset.language === language),
             );
           });
-        document
-          .querySelector(".language-switch")
-          .setAttribute(
-            "aria-label",
-            language === "ko" ? "언어 선택" : "Choose language",
-          );
-        document
-          .querySelector("#primary-menu")
-          .setAttribute(
-            "aria-label",
-            language === "ko" ? "주요 메뉴" : "Primary navigation",
-          );
-        document
-          .querySelector(".skills")
-          .setAttribute(
-            "aria-label",
-            language === "ko" ? "관심 기술" : "Technologies I'm learning",
-          );
         menuToggle.setAttribute(
           "aria-label",
-          language === "ko" ? "메뉴 열기" : "Open menu",
+          translations[language][
+            menuToggle.getAttribute("aria-expanded") === "true"
+              ? "menu.close"
+              : "menu.open"
+          ],
         );
       }
 
@@ -905,16 +1819,11 @@
       function setMenuOpen(isOpen) {
         menu.classList.toggle("is-open", isOpen);
         menuToggle.setAttribute("aria-expanded", String(isOpen));
-        const language = document.documentElement.lang;
         menuToggle.setAttribute(
           "aria-label",
-          isOpen
-            ? language === "ko"
-              ? "메뉴 닫기"
-              : "Close menu"
-            : language === "ko"
-              ? "메뉴 열기"
-              : "Open menu",
+          translations[document.documentElement.lang][
+            isOpen ? "menu.close" : "menu.open"
+          ],
         );
       }
 

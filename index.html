@@ -1219,7 +1219,12 @@
 
       .award-link {
         align-self: flex-start;
+        max-width: 100%;
         margin-top: 18px !important;
+      }
+
+      .award-link span:first-child {
+        overflow-wrap: anywhere;
       }
 
       .skills {
@@ -1418,6 +1423,10 @@
           padding: 24px;
         }
 
+        .project-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
         .project-card-featured {
           grid-column: auto;
         }
@@ -1609,7 +1618,6 @@
               <a
                 class="button button-secondary"
                 href="#contact"
-                data-i18n="hero.contact"
               >
                 <span data-i18n="hero.contact">연락하기</span>
               </a>
@@ -1786,11 +1794,11 @@
               </p>
               <a
                 class="button button-secondary award-link"
-                href="https://nasaspaceappschallenge.marulee.dev"
+                href="https://nasaspaceappschallenge.marulee.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span data-i18n="awards.site">수상 사이트 방문</span>
+                <span>nasaspaceappschallenge.marulee.dev</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </article>
@@ -1952,7 +1960,6 @@
             "송내고등학교 알파 동아리 팀 <strong>SNHS Alpha</strong>로 참가해 고등부 1위를 수상했습니다.",
           "awards.team":
             "팀원: 이용진(팀장), 윤서진, 김용겸, 박형섭, 김민정, 유영준",
-          "awards.site": "수상 사이트 방문",
           "activities.tag": "송내고등학교 · 알파",
           "activities.club": "알파 동아리",
           "activities.clubDescription":
@@ -2034,7 +2041,6 @@
             "Our Songnae High School Alpha club team, <strong>SNHS Alpha</strong>, participated and won first place in the high school division.",
           "awards.team":
             "Team: 이용진 (lead), 윤서진, 김용겸, 박형섭, 김민정, 유영준",
-          "awards.site": "Visit award site",
           "activities.tag": "Songnae High School · Alpha",
           "activities.club": "Alpha Club",
           "activities.clubDescription":
